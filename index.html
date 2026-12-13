@@ -434,10 +434,6 @@
                             <i data-lucide="youtube" class="w-4 h-4"></i>
                             <span>Mở YouTube</span>
                         </a>
-                        <a id="modalDriveExternalBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition">
-                            <i data-lucide="external-link" class="w-4 h-4"></i>
-                            <span>Mở ảnh gốc trên Drive</span>
-                        </a>
                     </div>
                 </div>
             </div>
@@ -1525,7 +1521,7 @@
                                 </span>
                             </div>
 
-                            <!-- Top Right: Nút phóng to chi tiết môn & Mở ảnh gốc Drive -->
+                            <!-- Top Right: Nút phóng to chi tiết môn -->
                             <div class="absolute top-3 right-3 flex items-center gap-1.5">
                                 <button
                                     onclick="openSubjectDetailModal('${escapeHtml(subj.code)}')"
@@ -1534,15 +1530,6 @@
                                 >
                                     <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
                                 </button>
-                                <a
-                                    href="${activeMedia.viewUrl}"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    title="Mở ảnh gốc trên Google Drive"
-                                    class="p-2 rounded-xl bg-slate-900/75 hover:bg-emerald-600 text-white backdrop-blur-md border border-white/15 transition"
-                                >
-                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                                </a>
                             </div>
 
                             <!-- Bottom Overlay: Tên mô hình đang hiển thị & Số lượng chuyên đề -->
@@ -1803,15 +1790,6 @@
                             <i data-lucide="eye" class="w-3.5 h-3.5"></i>
                             <span>Xem chi tiết</span>
                         </button>
-                        <a
-                            href="${media.driveViewUrl}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title="Mở ảnh trên Google Drive"
-                            class="p-2 rounded-xl bg-slate-100 hover:bg-emerald-600 text-slate-600 hover:text-white transition"
-                        >
-                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                        </a>
                     </div>
                 </article>
                 `;
@@ -1947,12 +1925,6 @@
             document.getElementById('modalMediaSwitch').classList.add('hidden');
             document.getElementById('modalYoutubeExternalBtn').classList.add('hidden');
 
-            const driveBtn = document.getElementById('modalDriveExternalBtn');
-            driveBtn.href = activeMedia.viewUrl;
-            driveBtn.querySelector('span').textContent = activeMedia.isSvgFallback
-                ? 'Mở bảng học liệu Google Sheet'
-                : 'Mở ảnh đại diện trên Drive';
-
             document.getElementById('copyBtnText').textContent = 'Sao chép giới thiệu môn';
 
             const modal = document.getElementById('lessonModal');
@@ -2024,12 +1996,6 @@
                 mediaSwitch.classList.add('hidden');
                 ytExtBtn.classList.add('hidden');
             }
-
-            const driveBtn = document.getElementById('modalDriveExternalBtn');
-            driveBtn.href = media.driveViewUrl;
-            driveBtn.querySelector('span').textContent = media.hasDrivePhoto
-                ? 'Mở ảnh gốc trên Drive'
-                : 'Mở bảng học liệu Google Sheet';
 
             document.getElementById('copyBtnText').textContent = 'Sao chép giới thiệu bài';
 
