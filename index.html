@@ -1,17 +1,15 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chương Trình Đào Tạo STEM Robotics & Lập Trình</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Be Vietnam Pro & Plus Jakarta Sans -->
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- FontAwesome cho Icons kiểu chọn khóa học -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
@@ -19,597 +17,1707 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
-                        display: ['"Plus Jakarta Sans"', '"Be Vietnam Pro"', 'sans-serif'],
-                    },
-                    colors: {
-                        stem: {
-                            dark: '#0f172a',
-                            primary: '#2563eb',
-                            accent: '#f59e0b'
-                        }
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
     <style>
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-        .card-hover {
-            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
         }
-        .card-hover:hover {
+        ::-webkit-scrollbar-track {
+            background: #f8fafc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .card-lift {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+        }
+        .card-lift:hover {
             transform: translateY(-4px);
             box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
         }
+        .hero-pattern {
+            background-image: radial-gradient(rgba(59, 130, 246, 0.14) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-blue-600 selection:text-white">
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
-    <!-- ==================== HEADER / HERO SECTION ==================== -->
-    <header class="relative bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white overflow-hidden">
-        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#60a5fa 1px, transparent 1px); background-size: 24px 24px;"></div>
-        <div class="absolute -top-24 -right-24 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-blue-500/30">
-                        <i data-lucide="cpu" class="w-6 h-6 text-white"></i>
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between py-3.5 gap-3">
+                <!-- Brand -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-700 flex items-center justify-center text-white shadow-md shadow-blue-600/20 group-hover:scale-105 transition">
+                        <i data-lucide="cpu" class="w-6 h-6"></i>
                     </div>
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-cyan-300 block">Hệ Thống Học Liệu Số</span>
-                        <span class="text-sm font-semibold text-white/90">STEM Robotics & Coding Academy</span>
+                        <div class="flex items-center gap-2">
+                            <span class="font-display text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">
+                                STEM Robotics Academy
+                            </span>
+                            <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200/70">
+                                Lộ trình &amp; Học liệu
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500">
+                            Giới thiệu chương trình học, công cụ lập trình &amp; sản phẩm thực hành
+                        </p>
                     </div>
-                </div>
+                </a>
 
-                <div class="flex flex-wrap items-center gap-2.5">
-                    <div id="syncStatusBadge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 border border-white/15 backdrop-blur-sm text-slate-200">
-                        <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                        <span id="syncStatusText">Đang kết nối Google Apps Script API...</span>
+                <!-- Quick Nav & GSheet Sync -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <nav class="hidden lg:flex items-center gap-1 mr-2 text-sm font-semibold text-slate-600">
+                        <a href="#subjects-section" class="px-3 py-2 rounded-xl hover:bg-slate-100 hover:text-blue-600 transition">9 Môn học chính</a>
+                        <a href="#lessons-section" class="px-3 py-2 rounded-xl hover:bg-slate-100 hover:text-blue-600 transition">Thư viện dự án</a>
+                    </nav>
+
+                    <!-- Live Sync Status -->
+                    <div id="statusBadge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200/80">
+                        <span id="statusDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                        <span id="statusText">Đang kết nối GSheet...</span>
                     </div>
-                    <button id="refreshBtn" onclick="syncFromGoogleSheetAPI(true)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-600 hover:bg-blue-500 active:scale-95 text-white transition-all shadow-md shadow-blue-900/40 cursor-pointer">
-                        <i id="refreshIcon" data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                        <span>Làm mới dữ liệu</span>
+
+                    <!-- Sync Button -->
+                    <button onclick="syncFromGoogleSheet(true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-700 active:scale-95 text-white shadow-sm transition cursor-pointer">
+                        <i data-lucide="refresh-cw" id="refreshIcon" class="w-4 h-4"></i>
+                        <span>Đồng bộ GSheet</span>
                     </button>
-                </div>
-            </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-8">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-4">
-                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                        <span>Lộ trình học tập trực quan theo từng cấp độ & bộ công cụ</span>
-                    </div>
-                    <h1 class="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4">
-                        Thư Viện Bài Học <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-300 to-amber-300">STEM Robotics & Lập Trình</span>
-                    </h1>
-                    <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-                        Khám phá hệ thống bài giảng thực hành lắp ráp cơ khí, lập trình điều khiển robot thông minh và tư duy khoa học máy tính từ cơ bản đến nâng cao.
-                    </p>
-                </div>
+                    <!-- Subject Cover Manager Button -->
+                    <button onclick="openSubjectCoversModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 transition cursor-pointer" title="Quản lý link ảnh đại diện cho từng môn học">
+                        <i data-lucide="image-plus" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Ảnh đại diện môn</span>
+                    </button>
 
-                <div class="lg:col-span-4 grid grid-cols-3 gap-3">
-                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-4 text-center">
-                        <div id="statTotalLessons" class="font-display text-2xl sm:text-3xl font-extrabold text-white">0</div>
-                        <div class="text-[11px] sm:text-xs text-slate-300 mt-1 font-medium">Tổng bài học</div>
-                    </div>
-                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-4 text-center">
-                        <div id="statTotalSubjects" class="font-display text-2xl sm:text-3xl font-extrabold text-cyan-300">0</div>
-                        <div class="text-[11px] sm:text-xs text-slate-300 mt-1 font-medium">Môn học</div>
-                    </div>
-                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-4 text-center">
-                        <div id="statMediaLessons" class="font-display text-2xl sm:text-3xl font-extrabold text-amber-300">0</div>
-                        <div class="text-[11px] sm:text-xs text-slate-300 mt-1 font-medium">Có hình ảnh</div>
-                    </div>
+                    <!-- Config Button -->
+                    <button onclick="openConfigModal()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer" title="Cấu hình Google Sheet">
+                        <i data-lucide="settings-2" class="w-4 h-4"></i>
+                    </button>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- ==================== THANH ĐIỀU HƯỚNG MÔN HỌC & BỘ LỌC ==================== -->
-    <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center pb-3 mb-3 border-b border-slate-100">
-                <!-- Dropdown chọn môn học theo đúng yêu cầu hình mẫu -->
-                <div class="md:col-span-4">
-                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wide mb-1.5">
-                        <i class="fa-solid fa-graduation-cap me-1 text-primary"></i> CHỌN MÔN HỌC / KHÓA HỌC:
-                    </label>
-                    <div class="input-group flex items-center border border-slate-300 rounded-xl overflow-hidden bg-white shadow-sm focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500">
-                        <span class="bg-slate-50 px-3.5 py-2.5 text-slate-500 border-r border-slate-200 flex items-center justify-center">
-                            <i class="fa-solid fa-graduation-cap text-muted"></i>
-                        </span>
-                        <select id="subjectSelect" onchange="onSubjectSelectChange(this.value)" class="form-select w-full px-3 py-2.5 text-sm bg-transparent border-none outline-none text-slate-800 cursor-pointer">
-                            <!-- Render bằng JS -->
-                        </select>
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden bg-white border-b border-slate-200/80 hero-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-bold">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>CHƯƠNG TRÌNH GIÁO DỤC STEM CHUẨN THỰC HÀNH</span>
+                    </div>
+                    <h1 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                        Khám phá hệ thống <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">9 Môn Học STEM</span> &amp; <span id="heroTotalLessons">117</span> Dự Án Sáng Tạo
+                    </h1>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl">
+                        Lộ trình học tập xuyên suốt từ lắp ráp cơ khí trực quan, lập trình kéo thả Scratch, điều khiển vi mạch Micro:bit, robot thông minh LEGO Mindstorms đến lập trình nhúng C++ Arduino và thiết kế mô hình 3D.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="#subjects-section" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold shadow-sm transition">
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                            <span>Xem nội dung 9 môn học</span>
+                        </a>
+                        <a href="#lessons-section" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-sm font-semibold transition">
+                            <i data-lucide="layout-grid" class="w-4 h-4 text-blue-600"></i>
+                            <span>Thư viện mô hình thực tế</span>
+                        </a>
                     </div>
                 </div>
 
-                <!-- Ô tìm kiếm bài học -->
-                <div class="md:col-span-8">
-                    <label class="block text-xs font-bold text-slate-600 uppercase tracking-wide mb-1.5">
-                        <i class="fa-solid fa-search me-1 text-primary"></i> TÌM KIẾM BÀI HỌC:
-                    </label>
-                    <div class="relative w-full">
-                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                        <input 
-                            type="text" 
-                            id="searchInput" 
-                            placeholder="Tìm kiếm tên bài học (VD: May bay, Sumo, Cat fly...)" 
-                            class="w-full pl-10 pr-9 py-2.5 bg-white border border-slate-300 focus:border-blue-500 rounded-xl text-sm text-slate-800 placeholder-slate-400 outline-none transition-all shadow-sm"
-                        >
-                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
-                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                <!-- Summary Stats Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 rounded-3xl p-6 text-white shadow-xl border border-slate-700/60 space-y-5">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-blue-300">Tổng quan học liệu</p>
+                                <h2 class="font-display text-lg font-bold mt-0.5">Đồng bộ trực tiếp Google Sheets</h2>
+                            </div>
+                            <div class="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center text-blue-300">
+                                <i data-lucide="database" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm">
+                                <div id="statSubjectCount" class="font-display text-2xl sm:text-3xl font-extrabold text-white">9</div>
+                                <div class="text-xs text-slate-300 mt-0.5">Môn học chính</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm">
+                                <div id="statLessonCount" class="font-display text-2xl sm:text-3xl font-extrabold text-blue-300">117</div>
+                                <div class="text-xs text-slate-300 mt-0.5">Bài thực hành</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm">
+                                <div id="statMediaCount" class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-300">108</div>
+                                <div class="text-xs text-slate-300 mt-0.5">Ảnh / Video</div>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+                            <span id="sheetSyncInfo">Nguồn: Sheet MÔN HỌC &amp; DANH SACH HS</span>
+                            <span id="lastSyncTime" class="text-blue-300 font-medium">Đã sẵn sàng</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14">
+
+        <!-- Fallback Info Banner (Shown if Google Sheet is private/unreachable) -->
+        <div id="fallbackNotice" class="hidden rounded-2xl bg-amber-50 border border-amber-200/90 p-4 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start gap-3">
+                    <div class="p-2 rounded-xl bg-amber-100 text-amber-700 shrink-0 mt-0.5">
+                        <i data-lucide="info" class="w-5 h-5"></i>
+                    </div>
+                    <div class="text-xs sm:text-sm text-amber-900">
+                        <p class="font-bold">Đang hiển thị dữ liệu chuẩn hóa từ file học liệu STEM (9 môn học &amp; 117 chuyên đề)</p>
+                        <p class="text-amber-800/90 text-xs mt-1 leading-relaxed">
+                            Để tự động cập nhật mỗi khi chỉnh sửa Google Sheet và hiển thị ảnh gốc từ Google Drive, hãy bật quyền <strong>"Bất kỳ ai có đường liên kết đều có thể xem" (Anyone with the link - Viewer)</strong> cho file Google Sheet và thư mục ảnh Drive rồi bấm <strong>Đồng bộ GSheet</strong>.
+                        </p>
+                    </div>
+                </div>
+                <a id="openSheetLink" href="https://docs.google.com/spreadsheets/d/1PRcjcfWFiORC7SVAmWamt8StF5Yl0OduLlUuB-1wR5A/edit" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-amber-300 text-amber-800 hover:bg-amber-100 transition self-end sm:self-center">
+                    <span>Mở Google Sheet</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- PHẦN 1: DANH MỤC 9 MÔN HỌC CHÍNH (TỪ SHEET "MÔN HỌC")     -->
+        <!-- ========================================================= -->
+        <section id="subjects-section" class="scroll-mt-24 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600 mb-1">
+                        <i data-lucide="layers" class="w-4 h-4"></i>
+                        <span>Phần 1 &bull; Chương trình đào tạo</span>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                        Nội Dung Chi Tiết 9 Môn Học
+                    </h2>
+                    <p class="text-sm text-slate-500 mt-1">
+                        Hình ảnh đại diện trực quan, mục tiêu kiến thức, kỹ năng lắp ráp và công cụ lập trình của từng phân môn
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                    <button onclick="openSubjectCoversModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 border border-indigo-200 text-indigo-700 hover:bg-indigo-100 transition cursor-pointer">
+                        <i data-lucide="image" class="w-4 h-4"></i>
+                        <span>Cập nhật link ảnh môn học</span>
+                    </button>
+                    <button onclick="selectSubjectAndScroll('ALL')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-blue-400 hover:text-blue-600 shadow-xs transition cursor-pointer">
+                        <span>Hiển thị tất cả bài học</span>
+                        <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 9 Subject Cards Grid -->
+            <div id="subjectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Rendered dynamically -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PHẦN 2: THƯ VIỆN CHUYÊN ĐỀ & MÔ HÌNH THỰC HÀNH            -->
+        <!-- ========================================================= -->
+        <section id="lessons-section" class="scroll-mt-24 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">
+                        <i data-lucide="cpu" class="w-4 h-4"></i>
+                        <span>Phần 2 &bull; Thư viện mô hình &amp; dự án</span>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                        Danh Sách Chuyên Đề Thực Hành
+                    </h2>
+                    <p class="text-sm text-slate-500 mt-1">
+                        Hình ảnh mô hình và video minh họa sản phẩm thực tế theo từng môn học
+                    </p>
+                </div>
+            </div>
+
+            <!-- Filter & Search Toolbar -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-4">
+                <!-- Subject Filter Pills -->
+                <div class="flex flex-wrap items-center gap-2" id="filterPillsContainer">
+                    <!-- Rendered dynamically for ALL + 9 subjects -->
+                </div>
+
+                <!-- Search, Media Toggle & Sort -->
+                <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1">
+                        <!-- Search -->
+                        <div class="relative flex-1 max-w-md">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input
+                                type="text"
+                                id="searchInput"
+                                oninput="handleSearch(this.value)"
+                                placeholder="Tìm tên bài học, mô hình, mã môn (VD: Sumo, Flappy, Arduino...)"
+                                class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 focus:bg-white transition"
+                            />
+                            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
+                                <i data-lucide="x" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Media Filter Button -->
+                        <button id="mediaOnlyBtn" onclick="toggleMediaOnly()" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-blue-50 text-blue-700 border border-blue-200/80 hover:bg-blue-100 inline-flex items-center justify-center gap-2">
+                            <i data-lucide="image" class="w-4 h-4"></i>
+                            <span>Chỉ hiện bài có ảnh / video</span>
+                            <span id="mediaOnlyCount" class="px-1.5 py-0.5 rounded-md bg-white text-blue-700 text-xs font-bold">0</span>
+                        </button>
+                    </div>
+
+                    <!-- Sort & Result Count -->
+                    <div class="flex items-center justify-between sm:justify-end gap-3">
+                        <span class="text-xs text-slate-500">
+                            Hiển thị <strong id="visibleLessonsCount" class="text-slate-900">0</strong> / <strong id="totalLessonsCount" class="text-slate-900">0</strong> bài
+                        </span>
+                        <select id="sortSelect" onchange="handleSort(this.value)" class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/30 cursor-pointer">
+                            <option value="default">Thứ tự giáo trình</option>
+                            <option value="az">Tên bài (A &rarr; Z)</option>
+                            <option value="za">Tên bài (Z &rarr; A)</option>
+                            <option value="video">Ưu tiên bài có Video</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lessons Grid -->
+            <div id="lessonsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- Rendered dynamically -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden rounded-3xl bg-white border border-slate-200/90 p-12 text-center max-w-lg mx-auto my-8 shadow-sm">
+                <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="search-x" class="w-8 h-8"></i>
+                </div>
+                <h3 class="font-display text-lg font-bold text-slate-900">Không tìm thấy chuyên đề phù hợp</h3>
+                <p class="text-sm text-slate-500 mt-1">
+                    Vui lòng thử từ khóa khác hoặc đặt lại bộ lọc để xem toàn bộ danh sách bài học.
+                </p>
+                <button onclick="resetAllFilters()" class="mt-5 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition cursor-pointer">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>Đặt lại bộ lọc</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200/80 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center">
+                    <i data-lucide="cpu" class="w-4 h-4"></i>
+                </div>
+                <span class="font-bold text-slate-800">STEM Robotics &amp; Coding Curriculum</span>
+                <span class="hidden sm:inline">&bull;</span>
+                <span class="hidden sm:inline">Đồng bộ Google Sheets &amp; Google Drive</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span>Sheet ID: <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">1PRcjcfW...wR5A</code></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- MODAL CHI TIẾT BÀI HỌC & XEM ẢNH / VIDEO                  -->
+    <!-- ========================================================= -->
+    <div id="lessonModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm" onclick="closeLessonModal(event)">
+        <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 flex flex-col max-h-[90vh]" onclick="event.stopPropagation()">
+            <!-- Media Viewer Area -->
+            <div class="relative aspect-video bg-slate-950 overflow-hidden shrink-0">
+                <!-- Image View -->
+                <img id="modalImage" src="" alt="Hình minh họa mô hình" class="w-full h-full object-contain bg-slate-950" />
+
+                <!-- Embedded YouTube Video View (Toggled when Video exists & user plays) -->
+                <div id="modalVideoWrapper" class="hidden w-full h-full bg-black">
+                    <iframe id="modalYoutubeFrame" class="w-full h-full" src="" title="Video minh họa dự án STEM" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+
+                <!-- Drive Public Notice -->
+                <div id="modalDriveNotice" class="hidden absolute top-3.5 left-3.5 max-w-md px-3 py-1.5 rounded-xl bg-amber-950/85 text-amber-100 text-[11px] backdrop-blur-md border border-amber-400/30">
+                    Đang hiển thị ảnh bìa minh họa STEM. Bật quyền xem công khai trên Google Drive để xem ảnh chụp thực tế.
+                </div>
+
+                <!-- Close Button -->
+                <button onclick="closeLessonModal()" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white flex items-center justify-center backdrop-blur-md transition cursor-pointer z-10">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+
+                <!-- Bottom Badges -->
+                <div id="modalMediaBadges" class="absolute bottom-3.5 left-4 right-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+                    <div class="flex items-center gap-2">
+                        <span id="modalSubjectBadge" class="px-3 py-1 rounded-xl text-xs font-bold uppercase tracking-wider shadow-sm">
+                            MS
+                        </span>
+                        <span id="modalIndexBadge" class="px-2.5 py-1 rounded-xl text-xs font-semibold bg-slate-900/80 text-white backdrop-blur-md">
+                            #01
+                        </span>
+                    </div>
+
+                    <!-- Switch Image / Video Buttons if Video is available -->
+                    <div id="modalMediaSwitch" class="hidden pointer-events-auto flex items-center gap-1.5 bg-slate-900/85 p-1 rounded-xl backdrop-blur-md border border-white/15">
+                        <button id="btnShowPhoto" onclick="switchModalMedia('photo')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-600 text-white transition cursor-pointer">
+                            Hình ảnh
+                        </button>
+                        <button id="btnShowVideo" onclick="switchModalMedia('video')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-200 hover:text-white transition cursor-pointer flex items-center gap-1">
+                            <i data-lucide="play" class="w-3 h-3"></i>
+                            <span>Xem Video</span>
                         </button>
                     </div>
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-slate-100 hover:bg-slate-200/70 px-3 py-2 rounded-xl transition-colors">
-                    <input type="checkbox" id="onlyWithMediaCheckbox" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300 cursor-pointer">
-                    <span class="text-xs sm:text-sm font-medium text-slate-700">Chỉ hiện bài có hình ảnh</span>
-                </label>
+            <!-- Modal Content -->
+            <div class="p-6 space-y-5 overflow-y-auto">
+                <div>
+                    <div class="flex items-center gap-2 text-xs font-bold text-blue-600 uppercase tracking-wider">
+                        <span id="modalSubjectName">MINDSTORM</span>
+                        <span>&bull;</span>
+                        <span id="modalToolsLabel">EV3 Classroom &amp; Studio 2.0</span>
+                    </div>
+                    <h3 id="modalLessonTitle" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
+                        Tên bài học
+                    </h3>
+                </div>
 
-                <div class="text-xs sm:text-sm text-slate-500 font-medium">
-                    Hiển thị <span id="visibleCount" class="font-bold text-slate-900">0</span> bài học
+                <!-- Lesson Description -->
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-sm text-slate-700 leading-relaxed" id="modalLessonDesc">
+                    Mô tả nội dung thực hành của chuyên đề.
+                </div>
+
+                <!-- Subject Curriculum Points -->
+                <div class="space-y-2.5">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                        <span>Kiến thức &amp; Kỹ năng cốt lõi của môn học</span>
+                    </h4>
+                    <ul id="modalCurriculumList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-700">
+                        <!-- Rendered dynamically -->
+                    </ul>
+                </div>
+
+                <!-- Footer Buttons -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-3 border-t border-slate-100">
+                    <button onclick="copyLessonInfo()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span id="copyBtnText">Sao chép giới thiệu bài</span>
+                    </button>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a id="modalYoutubeExternalBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition">
+                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                            <span>Mở YouTube</span>
+                        </a>
+                        <a id="modalDriveExternalBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition">
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                            <span>Mở ảnh gốc trên Drive</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ==================== NỘI DUNG CHÍNH ==================== -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        <div id="subjectBanner" class="mb-6 rounded-2xl p-5 sm:p-6 bg-white border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-start sm:items-center gap-4">
-                <div id="subjectBannerIcon" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
-                    <i data-lucide="layers" class="w-7 h-7"></i>
-                </div>
-                <div>
-                    <div class="flex flex-wrap items-center gap-2 mb-1">
-                        <h2 id="subjectBannerTitle" class="font-display text-lg sm:text-xl font-bold text-slate-900">Tất Cả Chương Trình Học</h2>
-                        <span id="subjectBannerBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">Tổng hợp</span>
+    <!-- ========================================================= -->
+    <!-- MODAL CẬP NHẬT LINK ẢNH ĐẠI DIỆN CHO TỪNG MÔN HỌC         -->
+    <!-- ========================================================= -->
+    <div id="subjectCoversModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm" onclick="closeSubjectCoversModal(event)">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 flex flex-col max-h-[90vh]" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                        <i data-lucide="image-plus" class="w-5 h-5"></i>
                     </div>
-                    <p id="subjectBannerDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">
-                        Danh sách đầy đủ toàn bộ các chủ đề thực hành lắp ráp robot, lập trình điều khiển và thiết kế sáng tạo.
-                    </p>
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-slate-900">Link Hình Ảnh Đại Diện Các Môn Học</h3>
+                        <p class="text-xs text-slate-500">Tự động đồng bộ từ cột LINK IMAGE sheet MÔN HỌC hoặc dán link Drive riêng tại đây</p>
+                    </div>
                 </div>
-            </div>
-        </div>
-
-        <div id="offlineNotice" class="hidden mb-6 rounded-xl bg-amber-50 border border-amber-200 p-4 flex items-start gap-3 text-amber-900 text-xs sm:text-sm">
-            <i data-lucide="info" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
-            <div>
-                <p class="font-semibold">Đang sử dụng dữ liệu tích hợp sẵn</p>
-                <p class="text-amber-700 mt-0.5">Không thể kết nối tới Google Apps Script API. Hệ thống vẫn hiển thị đầy đủ danh sách bài học và hình ảnh mô hình.</p>
-            </div>
-        </div>
-
-        <div id="lessonsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
-            <!-- Render bài học bằng JS -->
-        </div>
-
-        <div id="emptyState" class="hidden py-16 text-center bg-white rounded-3xl border border-slate-200/80 shadow-sm">
-            <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
-                <i data-lucide="search-x" class="w-8 h-8"></i>
-            </div>
-            <h3 class="font-display text-lg font-bold text-slate-800 mb-1">Không tìm thấy bài học phù hợp</h3>
-            <p class="text-sm text-slate-500 max-w-md mx-auto mb-5">Thử thay đổi từ khóa tìm kiếm hoặc chọn môn học khác.</p>
-            <button onclick="resetAllFilters()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors cursor-pointer">
-                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                <span>Đặt lại bộ lọc</span>
-            </button>
-        </div>
-    </main>
-
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="bg-white border-t border-slate-200 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
-            <div class="flex items-center gap-2">
-                <i data-lucide="bot" class="w-4 h-4 text-blue-600"></i>
-                <span>Hệ thống giới thiệu bài học STEM Robotics & Lập trình • Kết nối Google Sheets API</span>
-            </div>
-            <div id="lastUpdatedFooter" class="text-slate-400">
-                Sẵn sàng hiển thị học liệu
-            </div>
-        </div>
-    </footer>
-
-    <!-- ==================== MODAL XEM CHI TIẾT BÀI HỌC ==================== -->
-    <div id="lessonModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-900/75 backdrop-blur-sm transition-opacity" onclick="closeModalOnBackdrop(event)">
-        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-hidden shadow-2xl border border-slate-200 flex flex-col" onclick="event.stopPropagation()">
-            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3 bg-slate-50/70">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <span id="modalSubjectBadge" class="px-3 py-1 rounded-full text-xs font-bold shrink-0">MÔN HỌC</span>
-                    <span id="modalCodeBadge" class="text-xs font-mono text-slate-400 truncate">MÃ BÀI</span>
-                </div>
-                <button onclick="closeLessonModal()" class="w-9 h-9 rounded-full bg-white hover:bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-500 hover:text-slate-800 transition-colors shrink-0 cursor-pointer" title="Đóng">
+                <button onclick="closeSubjectCoversModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-600 cursor-pointer">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
-            <div class="overflow-y-auto p-5 sm:p-6 space-y-5">
-                <div id="modalMediaContainer" class="relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-200 aspect-video flex items-center justify-center">
-                    <img id="modalImage" src="" alt="Hình ảnh mô hình" class="w-full h-full object-contain hidden">
-                    <div id="modalFallbackIllustration" class="hidden flex-col items-center justify-center text-center p-6 text-slate-300">
-                        <div id="modalFallbackIconBox" class="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mb-3">
-                            <i data-lucide="cpu" class="w-8 h-8 text-cyan-300"></i>
-                        </div>
-                        <p class="text-sm font-medium text-white">Mô hình thực hành lắp ráp & lập trình</p>
-                        <p class="text-xs text-slate-400 mt-1">Chưa cập nhật ảnh chụp trực tiếp từ Google Sheet</p>
-                    </div>
-                </div>
-
-                <div>
-                    <h3 id="modalTitle" class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">Tên bài học</h3>
-                    <p id="modalDescription" class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                        Mô tả chi tiết bài học...
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                    <div class="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-100">
-                        <div class="flex items-center gap-2 text-blue-700 font-bold text-xs mb-1">
-                            <i data-lucide="wrench" class="w-4 h-4"></i>
-                            <span>Cơ khí & Lắp ráp</span>
-                        </div>
-                        <p class="text-xs text-slate-600">Cấu trúc truyền động, bánh răng và khung robot vững chắc.</p>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-100">
-                        <div class="flex items-center gap-2 text-emerald-700 font-bold text-xs mb-1">
-                            <i data-lucide="code-2" class="w-4 h-4"></i>
-                            <span>Tư duy Lập trình</span>
-                        </div>
-                        <p class="text-xs text-slate-600">Vòng lặp, điều kiện rẽ nhánh và xử lý tín hiệu cảm biến.</p>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-100">
-                        <div class="flex items-center gap-2 text-amber-700 font-bold text-xs mb-1">
-                            <i data-lucide="lightbulb" class="w-4 h-4"></i>
-                            <span>Ứng dụng thực tế</span>
-                        </div>
-                        <p class="text-xs text-slate-600">Liên hệ nguyên lý khoa học với máy móc trong đời sống.</p>
-                    </div>
-                </div>
+            <div class="my-3 p-3 rounded-2xl bg-blue-50/80 border border-blue-100 text-xs text-blue-900 leading-relaxed shrink-0">
+                <strong>Mẹo:</strong> Bạn có thể thêm cột <code class="px-1.5 py-0.5 rounded bg-white text-blue-700 font-mono">LINK IMAGE</code> vào sheet <strong>MÔN HỌC</strong> trên Google Sheets để tự động cập nhật cho mọi người, hoặc dán trực tiếp link Google Drive ảnh bìa từng môn bên dưới để xem ngay.
             </div>
 
-            <div class="px-5 py-4 border-t border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-3">
-                <span class="text-xs text-slate-400">Nguồn: Google Sheets API</span>
-                <div class="flex flex-wrap items-center gap-2.5">
-                    <button onclick="closeLessonModal()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+            <div id="subjectCoverInputsList" class="space-y-3 overflow-y-auto pr-1 flex-1">
+                <!-- Rendered dynamically for all 9 subjects -->
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 pt-4 mt-4 border-t border-slate-100 shrink-0">
+                <button onclick="clearCustomSubjectCovers()" class="text-xs font-semibold text-slate-500 hover:text-rose-600 underline cursor-pointer text-left">
+                    Xóa link tùy chỉnh (dùng mặc định GSheet)
+                </button>
+                <div class="flex items-center justify-end gap-2">
+                    <button onclick="closeSubjectCoversModal()" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
                         Đóng
+                    </button>
+                    <button onclick="saveCustomSubjectCovers()" class="px-5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm cursor-pointer">
+                        Lưu &amp; Cập nhật ảnh
                     </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
-    <script>
-        const CONFIG_API_URL = "https://script.google.com/macros/s/AKfycby6347ErjELkBlBP9j37aawcYEN1wfXZeG5JQjyPgzWbeEJEPdotDoY7vnw4PClXaULYQ/exec"; 
+    <!-- ========================================================= -->
+    <!-- MODAL CẤU HÌNH NGUỒN GOOGLE SHEET                         -->
+    <!-- ========================================================= -->
+    <div id="configModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" onclick="closeConfigModal(event)">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-5" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                        <i data-lucide="database" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-slate-900">Cấu hình nguồn Google Sheet</h3>
+                        <p class="text-xs text-slate-500">Kết nối Spreadsheet ID và tên 2 sheet dữ liệu</p>
+                    </div>
+                </div>
+                <button onclick="closeConfigModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-600 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
 
-        const SUBJECT_CONFIG = {
-            'WD': {
-                code: 'WD',
-                name: 'LEGO WeDo 2.0',
-                shortName: 'LEGO WeDo 2.0',
-                badgeBg: 'bg-sky-100 text-sky-800 border-sky-200',
-                accentBg: 'bg-sky-500',
-                iconBg: 'bg-sky-100 text-sky-600',
-                gradient: 'from-sky-500 to-cyan-500',
-                icon: 'blocks',
-                description: 'Chương trình khám phá khoa học & kỹ thuật dành cho lứa tuổi tiểu học với bộ LEGO Education WeDo 2.0.'
-            },
-            'MS': {
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+                        Link Google Sheet hoặc Spreadsheet ID
+                    </label>
+                    <input
+                        type="text"
+                        id="customSheetInput"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+                    />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+                            Tên Sheet Môn Học
+                        </label>
+                        <input
+                            type="text"
+                            id="customSubjectsSheetInput"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+                        />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+                            Tên Sheet Chuyên Đề &amp; Ảnh
+                        </label>
+                        <input
+                            type="text"
+                            id="customLessonsSheetInput"
+                            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+                        />
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600 space-y-1">
+                    <p class="font-semibold text-slate-800">Cơ chế đồng bộ tự động:</p>
+                    <p>&bull; Đọc cột <code class="text-blue-700">MÃ MÔN</code>, <code class="text-blue-700">TÊN MÔN</code>, <code class="text-blue-700">NỘI DUNG MÔN</code> từ sheet <strong>MÔN HỌC</strong>.</p>
+                    <p>&bull; Đọc cột <code class="text-blue-700">SUBJECT</code>, <code class="text-blue-700">LINK IMAGE</code>, <code class="text-blue-700">LINK VIDEO</code> từ sheet <strong>DANH SACH HS</strong>.</p>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+                <button onclick="resetDefaultSheetConfig()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline cursor-pointer">
+                    Khôi phục mặc định
+                </button>
+                <div class="flex items-center gap-2">
+                    <button onclick="closeConfigModal()" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+                        Hủy
+                    </button>
+                    <button onclick="applyCustomSheetConfig()" class="px-5 py-2 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm cursor-pointer">
+                        Lưu &amp; Đồng bộ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-medium">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+            <span id="toastMessage">Thông báo</span>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. CẤU HÌNH NGUỒN GOOGLE SHEET (TƯƠNG TỰ CƠ CHẾ CỦA CODE.HTML)
+        // =========================================================================
+        const DEFAULT_SHEET_ID = '1PRcjcfWFiORC7SVAmWamt8StF5Yl0OduLlUuB-1wR5A';
+        const DEFAULT_SUBJECTS_SHEET = 'MÔN HỌC';
+        const DEFAULT_LESSONS_SHEET = 'DANH SACH HS';
+
+        let currentSheetId = DEFAULT_SHEET_ID;
+        let currentSubjectsSheet = DEFAULT_SUBJECTS_SHEET;
+        let currentLessonsSheet = DEFAULT_LESSONS_SHEET;
+
+        // =========================================================================
+        // 2. DỮ LIỆU 9 MÔN HỌC CHÍNH (TỪ SHEET "MÔN HỌC" TRONG FILE EXCEL)
+        // =========================================================================
+        const SUBJECT_COVERS_STORAGE_KEY = 'stem_custom_subject_covers_v1';
+
+        const DEFAULT_SUBJECTS = [
+            {
                 code: 'MS',
-                name: 'LEGO Mindstorms EV3',
-                shortName: 'Mindstorms EV3',
-                badgeBg: 'bg-rose-100 text-rose-800 border-rose-200',
-                accentBg: 'bg-rose-600',
-                iconBg: 'bg-rose-100 text-rose-600',
-                gradient: 'from-rose-600 to-red-500',
-                icon: 'bot',
-                description: 'Chế tạo và lập trình Robot tự hành thông minh với bộ não LEGO Mindstorms EV3.'
+                name: 'MINDSTORM',
+                tools: 'LEGO Mindstorms EV3 • EV3 Classroom • Studio Brick 2.0',
+                ageGroup: '9 – 15 tuổi',
+                image: '',
+                defaultDriveId: '18Cb7kkQ3Z9UsNcREceUMGJEkuvvgYF3o',
+                rawContent: 'LẮP RÁP MÔ HÌNH\nLẬP TRÌNH KHỐI LỆNH KÉO THẢ.\nTHUẬT TOÁN DI CHUYỂN THEO SƠ ĐỒ NHIỆM VỤ\nTHIẾT KẾ MÔ HÌNH BẰNG PHẦN MỀM STUDIO BRICK 2.0\nLẬP TRÌNH ROBOT BẰNG PHẦN MỀM EV3 CLASSROOM'
+            },
+            {
+                code: 'MB',
+                name: 'MICROBIT',
+                tools: 'BBC Micro:bit • MakeCode • Tinkercad Circuits',
+                ageGroup: '8 – 14 tuổi',
+                image: '',
+                defaultDriveId: '1bcnI_xfu1mxUnURKnTKuO51ekys9xYqN',
+                rawContent: 'LẮP RÁP MÔ HÌNH\nLẬP TRÌNH BẰNG PHẦN MỀM MAKECODE\nLẬP TRÌNH MÔ PHỎNG MẠCH ĐIỆN BẰNG PHẦN MỀM TINKERCAD'
+            },
+            {
+                code: 'SA',
+                name: 'SCRATCH ROBOT',
+                tools: 'Scratch 3.0 • Cảm biến & Cơ cấu Robot tương tác',
+                ageGroup: '8 – 13 tuổi',
+                image: '',
+                defaultDriveId: '1I_o_x3QO2q20d6Zxe43xs9pVOp_Yz8BD',
+                rawContent: 'LẬP TRÌNH SCRATCH 3.0 KẾT NỐI TƯƠNG TÁC PHẦN CỨNG ROBOT\nỨNG DỤNG HỆ TỌA ĐỘ DESCARTES VÀ THUẬT TOÁN ĐIỀU KHIỂN\nXỬ LÝ TÍN HIỆU CẢM BIẾN MÀU SẮC, ÂM THANH VÀ CHUYỂN ĐỘNG\nCHẾ TẠO ROBOT PHÁT CẢNH BÁO, MÁY VẼ TRỨNG VÀ ROBOT ĐÁ BÓNG'
+            },
+            {
+                code: 'SB',
+                name: 'SCRATCH GAME',
+                tools: 'Scratch 3.0 • Thiết kế đồ họa & Tư duy thuật toán',
+                ageGroup: '7 – 12 tuổi',
+                image: '',
+                defaultDriveId: '1M80NdL2au4oNbOad6ziXS7UHMgRavnlF',
+                rawContent: 'TƯ DUY LẬP TRÌNH KHỐI LỆNH KÉO THẢ TRỰC QUAN\nTHIẾT KẾ TRÒ CHƠI 2D, HOẠT HỌA VÀ HIỆU ỨNG ÂM THANH\nLÀM CHỦ VÒNG LẶP, CÂU LỆNH ĐIỀU KIỆN, BIẾN SỐ VÀ BẢN SAO (CLONE)\nXÂY DỰNG HỆ THỐNG ĐIỂM SỐ, VẬT LÝ VA CHẠM VÀ TRÍ TUỆ NHÂN TẠO CƠ BẢN'
+            },
+            {
+                code: 'WD',
+                name: 'WEDO',
+                tools: 'LEGO Education WeDo 2.0 • Lập trình kéo thả',
+                ageGroup: '6 – 10 tuổi',
+                image: '',
+                defaultDriveId: '1L-jP5ib5FYwoe8IQNI7cUOPfbrO2UhuB',
+                rawContent: 'LẮP RÁP MÔ HÌNH CƠ KHÍ BÁNH RĂNG, RÒNG RỌC, ĐÒN BẨY\nKHÁM PHÁ NGUYÊN LÝ CHUYỂN ĐỘNG VÀ CẢM BIẾN NGHIÊNG, KHOẢNG CÁCH\nLẬP TRÌNH TRỰC QUAN ĐIỀU KHIỂN ĐỘNG CƠ THÔNG MINH\nPHÁT TRIỂN TƯ DUY KHOA HỌC TỰ NHIÊN VÀ KỸ NĂNG THUYẾT TRÌNH'
+            },
+            {
+                code: 'AR',
+                name: 'ARDUINO',
+                tools: 'Board Arduino Uno • Ngôn ngữ C++ • Arduino IDE',
+                ageGroup: '11 – 16 tuổi',
+                image: '',
+                defaultDriveId: '1bUUuzz5LF0_SkH5OB_vysd4YvUmiNbNb',
+                rawContent: 'LÀM QUEN LINH KIỆN ĐIỆN TỬ CƠ BẢN VÀ SƠ ĐỒ MẠCH NGUYÊN LÝ\nLẬP TRÌNH NGÔN NGỮ C++ TRÊN MÔI TRƯỜNG ARDUINO IDE\nĐỌC DỮ LIỆU CẢM BIẾN ANALOG / DIGITAL VÀ ĐIỀU KHIỂN ĐỘNG CƠ\nXÂY DỰNG NỀN TẢNG VỮNG CHẮC CHO HỆ THỐNG NHÚNG VÀ IOT'
+            },
+            {
+                code: 'BO',
+                name: 'LEGO BOOST',
+                tools: 'LEGO Boost Creative Toolbox • Move Hub',
+                ageGroup: '7 – 11 tuổi',
+                image: '',
+                defaultDriveId: '',
+                rawContent: 'LẮP RÁP MÔ HÌNH ROBOT ĐA NĂNG HÌNH NGƯỜI VÀ ĐỘNG VẬT\nTÍCH HỢP CẢM BIẾN MÀU SẮC, KHOẢNG CÁCH VÀ ĐỘNG CƠ SERVO\nLẬP TRÌNH CHUỖI HÀNH ĐỘNG TƯƠNG TÁC THÔNG MINH\nRÈN LUYỆN TƯ DUY KHÔNG GIAN VÀ KỸ NĂNG GIẢI QUYẾT VẤN ĐỀ'
+            },
+            {
+                code: 'HH',
+                name: 'HỌC HÈ',
+                tools: 'Thiết kế mô hình 3D • Tư duy hình học không gian',
+                ageGroup: 'Mọi lứa tuổi STEM',
+                image: '',
+                defaultDriveId: '',
+                rawContent: 'CHUYÊN ĐỀ TRẢI NGHIỆM KHOA HỌC & CÔNG NGHỆ HÈ SÁNG TẠO\nPHÁT TRIỂN TƯ DUY HÌNH HỌC KHÔNG GIAN 3 CHIỀU\nTHIẾT KẾ VÀ DỰNG BẢN VẼ MÔ HÌNH KỸ THUẬT TRỰC QUAN\nKẾT HỢP THỰC HÀNH LẮP RÁP VÀ TRÌNH BÀY Ý TƯỞNG SẢN PHẨM'
+            },
+            {
+                code: 'ST',
+                name: 'SÁNG TẠO',
+                tools: 'Dự án tự chọn • Tích hợp đa nền tảng Robotics & Coding',
+                ageGroup: 'Học viên nâng cao',
+                image: '',
+                defaultDriveId: '1RNsjhy7Wj0FXmXJCUWN4MGexhehBjNGR',
+                rawContent: 'DỰ ÁN SÁNG TẠO TỔNG HỢP THEO Ý TƯỞNG CÁ NHÂN CỦA HỌC VIÊN\nTỰ THIẾT KẾ KẾT CẤU CƠ KHÍ, MẠCH ĐIỆN VÀ CHƯƠNG TRÌNH ĐIỀU KHIỂN\nTHỬ NGHIỆM, TỐI ƯU HÓA HIỆU NĂNG VÀ HOÀN THIỆN NGUYÊN MẪU\nQUAY VIDEO TRÌNH DIỄN VÀ BẢO VỆ DỰ ÁN TRƯỚC HỘI ĐỒNG'
+            }
+        ];
+
+        // Bảng màu & Icon nhận diện cho 9 mã môn
+        const SUBJECT_THEME = {
+            'MS': {
+                badge: 'bg-rose-100 text-rose-700 border-rose-200',
+                iconBg: 'bg-rose-50 text-rose-600',
+                btnHover: 'hover:bg-rose-600 hover:text-white hover:border-rose-600',
+                gradient: ['#e11d48', '#fb7185'],
+                icon: 'bot'
             },
             'MB': {
-                code: 'MB',
-                name: 'Micro:bit (MB)',
-                shortName: 'Micro:bit (MB)',
-                badgeBg: 'bg-teal-100 text-teal-800 border-teal-200',
-                accentBg: 'bg-teal-500',
-                iconBg: 'bg-teal-100 text-teal-600',
-                gradient: 'from-teal-500 to-emerald-500',
-                icon: 'cpu',
-                description: 'Chương trình lập trình mạch vi điều khiển BBC micro:bit kết hợp cảm biến và các thiết bị ngoại vi thông minh.'
+                badge: 'bg-sky-100 text-sky-700 border-sky-200',
+                iconBg: 'bg-sky-50 text-sky-600',
+                btnHover: 'hover:bg-sky-600 hover:text-white hover:border-sky-600',
+                gradient: ['#0284c7', '#38bdf8'],
+                icon: 'cpu'
             },
             'SA': {
-                code: 'SA',
-                name: 'Scratch Robot (SA)',
-                shortName: 'Scratch Robot (SA)',
-                badgeBg: 'bg-amber-100 text-amber-800 border-amber-200',
-                accentBg: 'bg-amber-500',
-                iconBg: 'bg-amber-100 text-amber-600',
-                gradient: 'from-amber-500 to-orange-500',
-                icon: 'cpu',
-                description: 'Chương trình lập trình Scratch Robot kết hợp điều khiển phần cứng, tọa độ và ma trận đèn LED.'
+                badge: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+                iconBg: 'bg-emerald-50 text-emerald-600',
+                btnHover: 'hover:bg-emerald-600 hover:text-white hover:border-emerald-600',
+                gradient: ['#059669', '#34d399'],
+                icon: 'code-2'
             },
             'SB': {
-                code: 'SB',
-                name: 'Scratch Game (SB)',
-                shortName: 'Scratch Game (SB)',
-                badgeBg: 'bg-orange-100 text-orange-800 border-orange-200',
-                accentBg: 'bg-orange-500',
-                iconBg: 'bg-orange-100 text-orange-600',
-                gradient: 'from-orange-500 to-yellow-500',
-                icon: 'gamepad-2',
-                description: 'Phát triển tư duy khoa học máy tính thông qua ngôn ngữ lập trình kéo-thả Scratch để thiết kế game tương tác.'
+                badge: 'bg-amber-100 text-amber-800 border-amber-200',
+                iconBg: 'bg-amber-50 text-amber-600',
+                btnHover: 'hover:bg-amber-500 hover:text-white hover:border-amber-500',
+                gradient: ['#d97706', '#fbbf24'],
+                icon: 'gamepad-2'
+            },
+            'WD': {
+                badge: 'bg-teal-100 text-teal-700 border-teal-200',
+                iconBg: 'bg-teal-50 text-teal-600',
+                btnHover: 'hover:bg-teal-600 hover:text-white hover:border-teal-600',
+                gradient: ['#0d9488', '#2dd4bf'],
+                icon: 'cog'
+            },
+            'AR': {
+                badge: 'bg-indigo-100 text-indigo-700 border-indigo-200',
+                iconBg: 'bg-indigo-50 text-indigo-600',
+                btnHover: 'hover:bg-indigo-600 hover:text-white hover:border-indigo-600',
+                gradient: ['#4f46e5', '#818cf8'],
+                icon: 'circuit-board'
+            },
+            'BO': {
+                badge: 'bg-orange-100 text-orange-700 border-orange-200',
+                iconBg: 'bg-orange-50 text-orange-600',
+                btnHover: 'hover:bg-orange-600 hover:text-white hover:border-orange-600',
+                gradient: ['#ea580c', '#fb923c'],
+                icon: 'blocks'
             },
             'HH': {
-                code: 'HH',
-                name: 'Thiết Kế 3D & Hình Học',
-                shortName: 'Thiết kế 3D (HH)',
-                badgeBg: 'bg-violet-100 text-violet-800 border-violet-200',
-                accentBg: 'bg-violet-600',
-                iconBg: 'bg-violet-100 text-violet-600',
-                gradient: 'from-violet-600 to-purple-500',
-                icon: 'box',
-                description: 'Rèn luyện tư duy không gian ba chiều, dựng hình kỹ thuật số và thiết kế mô hình 3D.'
+                badge: 'bg-purple-100 text-purple-700 border-purple-200',
+                iconBg: 'bg-purple-50 text-purple-600',
+                btnHover: 'hover:bg-purple-600 hover:text-white hover:border-purple-600',
+                gradient: ['#7c3aed', '#a78bfa'],
+                icon: 'box'
             },
-            'OTHER': {
-                code: 'OTHER',
-                name: 'Chuyên Đề STEM Mở Rộng',
-                shortName: 'Chuyên đề khác',
-                badgeBg: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-                accentBg: 'bg-emerald-600',
-                iconBg: 'bg-emerald-100 text-emerald-600',
-                gradient: 'from-emerald-600 to-teal-500',
-                icon: 'sparkles',
-                description: 'Các dự án STEM liên môn, sáng tạo khoa học kỹ thuật và bài thực hành mở rộng.'
+            'ST': {
+                badge: 'bg-fuchsia-100 text-fuchsia-700 border-fuchsia-200',
+                iconBg: 'bg-fuchsia-50 text-fuchsia-600',
+                btnHover: 'hover:bg-fuchsia-600 hover:text-white hover:border-fuchsia-600',
+                gradient: ['#c026d3', '#e879f9'],
+                icon: 'sparkles'
             }
         };
 
-        const FALLBACK_LESSONS_RAW = [
-            "MS - MÁY BẮN ĐÁ", "MS - SÚNG RIFLE", "MS - CẢM BIẾN CHẠM", "MS - CB KHOẢNG CÁCH", "MS - CẢM BIẾN MÀU",
-            "MS - ROBOT SUMO 1", "MS - MÁY BĂNG CHUYỀN", "MS - SÚNG QUAY 4 NÒNG", "MS - MÁY VẼ", "MS - SPINNER",
-            "MS - ROBOT NHẢY", "MS - SÚNG QUAY 1", "MS - DRIVE BASE - GRAB", "MS - CHẠY THEO VẠCH 1", "MS - SAMURAI",
-            "MS - GAME - JOYSTICK", "MS - SA BAN 8", "MS - TAY MAY GAP", "MS - ROBOT SIMPLE", "MS - ROBOT DOG",
-            "MS - SQUID ROBOT", "MS - SIMPLE ROBOT", "MS - INSECT ROBOT", "MS - SIMPLE SUMO", "MS - BASKETBALL",
-            "MS - TANK GRAB", "MS - ALPHA STORM", "MS - BRIDGE ROBOT", "MS - BOXER", "MS - PINGPONG",
-            "MS - BALLOON ROBOT", "MS - COR3 2 COLOR",
-            "WD - MAY BAY VAN TAI", "WD - XE DUA TOC DO", "WD - ROBOT KEO CO", "WD - MAY QUAT THONG MINH",
-            "MB - NHIỆT KẾ ĐIỆN TỬ", "MB - ĐẾM SẢN PHẨM", "MB - ĐIỀU KHIỂN LED", "MB - LA BÀN SỐ",
-            "SA - GREETING COLOR", "SA - HỆ TỌA ĐỘ", "SA - HỆ TỌA ĐỘ 2", "SA - ROBOT PHÁT CẢNH BÁO", "SA - MÁY VẼ TRỨNG",
-            "SB - 1 CAT FLY", "SB - 2 DANCING", "SB - 3 SHOOTING CAT", "SB - 4 CAT CHASE CAT", "SB - 5 IRON MAN",
-            "HH - VẼ MÔ HÌNH"
+        // =========================================================================
+        // 3. DỮ LIỆU 117 CHUYÊN ĐỀ & LINK IMAGE GOOGLE DRIVE TỪ SHEET "DANH SACH HS"
+        //    (Đã loại bỏ hoàn toàn thông tin mật khẩu / dữ liệu cá nhân nhạy cảm)
+        // =========================================================================
+        const RAW_LESSONS_DATA = [
+            // --- MS: MINDSTORM (50 bài) ---
+            { code: 'MS', title: 'MS - MÁY BẮN ĐÁ', image: 'https://drive.google.com/file/d/18Cb7kkQ3Z9UsNcREceUMGJEkuvvgYF3o/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - SÚNG RIFLE', image: 'https://drive.google.com/file/d/1DgDExKNUZXttfXOickgULptOTwU2U5aC/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - CẢM BIẾN CHẠM', image: '', video: '' },
+            { code: 'MS', title: 'MS - CB KHOẢNG CÁCH', image: 'https://drive.google.com/file/d/1wNwrnO5efxr-BKahSEB6JV-40HN6JYi0/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - CẢM BIẾN MÀU', image: 'https://drive.google.com/file/d/1uyY5sq9TfxGU5yCiKeoOuzm9nL-YK5p2/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - ROBOT SUMO 1', image: 'https://drive.google.com/file/d/1PMJtp-7VA0bLeaSWr-A7-TOyoC2lPWSL/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - MÁY BĂNG CHUYỀN', image: 'https://drive.google.com/file/d/1Yg6MluxMBjN5pU4sFR79BqvGzkcsVNKb/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - SÚNG QUAY 4 NÒNG', image: 'https://drive.google.com/file/d/1EantZeEo5_cN3z3LvE0M1FYQ5IhJA0gm/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - MÁY VẼ', image: 'https://drive.google.com/file/d/1qtDcHTSVPkx8qcPpOVd6-FNuu49zSQqi/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - SPINNER', image: 'https://drive.google.com/file/d/1PVmFrO4uszphP4kfVFVD1dDUnCFmWVoV/view?usp=drive_link', video: '' },
+            { code: 'HH', title: 'HH - VẼ MÔ HÌNH', image: '', video: '' },
+            { code: 'MS', title: 'MS - ROBOT NHẢY', image: 'https://drive.google.com/file/d/1pDBFgWyaThP4Om3GkX8bZOzj05s5TraX/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - SÚNG QUAY 1', image: 'https://drive.google.com/file/d/1KmoHIRDdJLNmqx6Tg_QxTi6RSFXzmibC/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - DRIVE BASE - GRAB', image: 'https://drive.google.com/file/d/1DIpOCYrmDXHFnytr_mR0Ya_yg5xvTC8-/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - CHẠY THEO VẠCH 1', image: '', video: '' },
+            // --- SB: SCRATCH GAME (18 bài) ---
+            { code: 'SB', title: 'SB - 1 CAT FLY', image: 'https://drive.google.com/file/d/1M80NdL2au4oNbOad6ziXS7UHMgRavnlF/view?usp=drive_link', video: '' },
+            { code: 'SB', title: 'SB - 2 DANCING', image: 'https://drive.google.com/file/d/1Ut8K9ea4e6qim6IFclkmbH7nP0lJvmfs/view?usp=drive_link', video: '' },
+            { code: 'SB', title: 'SB - 3 SHOOTING CAT', image: 'https://drive.google.com/file/d/1fd-efzEHO1OsAdv3rtbSuwY98cd8Qb0z/view?usp=drive_link', video: '' },
+            { code: 'SB', title: 'SB - 4 CAT CHASE CAT', image: 'https://drive.google.com/file/d/1huzWS1HIUJocZ-L2tkINRmwCr11aZiUN/view?usp=drive_link', video: '' },
+            { code: 'SB', title: 'SB - 5 IRON MAN', image: 'https://drive.google.com/file/d/17maRVLbc-4kaXZp7jcyR6-yq3oPKtytp/view?usp=drive_link', video: '' },
+            { code: 'SB', title: 'SB - 6 CAT AND BALL', image: 'https://drive.google.com/file/d/18Zfik3DaMiku543-rj55Y74Iz9GZRF9N/view?usp=drive_link', video: '' },
+            { code: 'SB', title: 'SB - 7 SPACESHIP AND SPIDER', image: 'https://drive.google.com/file/d/1PopGXwPYENRwolvV-tSAlAAIF5Xt6z8n/view?usp=drive_link', video: '' },
+            { code: 'SB', title: 'SB - 8 WATER BOAT', image: 'https://drive.google.com/file/d/1ZcPX4A1itEsJh2xWOPhpTSyDajB1NAwQ/view?usp=drive_link', video: '' },
+            { code: 'SB', title: 'SB - 9 RACING F1', image: 'https://drive.google.com/file/d/1XDa3bODflKqh8znHZmhfok4riBepXZmo/view?usp=drive_link', video: '' },
+            { code: 'SB', title: 'SB - 10 CRAB EAT SHELL', image: 'https://drive.google.com/file/d/1UAa-0j3y0vWzq1Saqbliwogf4m4CiYKb/view?usp=drive_link', video: '' },
+            { code: 'SB', title: 'SB - 11 CAT CATCH BALLON', image: 'https://drive.google.com/file/d/1Jxt3ssr_4SOxMVzg2Z7ioosd1KKkbqrr/view?usp=drive_link', video: '' },
+            { code: 'SB', title: 'SB - 12 BIKER', image: 'https://drive.google.com/file/d/14ZFjXsI9tZ9DHhfcRNVk3_UR6rKBMfWa/view?usp=drive_link', video: '' },
+            { code: 'SB', title: 'SB - 13 WITCH AND BAT', image: 'https://drive.google.com/file/d/1hV19t9vhl6aUKBNF1x480J38Thgg7eAx/view?usp=drive_link', video: '' },
+            { code: 'SB', title: 'SB - 14 FLAPPY BIRD', image: 'https://drive.google.com/file/d/1keaPI-mDdyQCY9-LWauXVl_XiFMFqY1x/view?usp=drive_link', video: '' },
+            { code: 'SB', title: 'SB - 15 SHOOT BIRD', image: 'https://drive.google.com/file/d/1nVo4uel3vC6kb1N0LxVk7WkGcd9tam7Z/view?usp=drive_link', video: '' },
+            { code: 'SB', title: 'SB - 16 ZOOBIE', image: 'https://drive.google.com/file/d/1jwY3x95G4T8t7qhZJNCxiaJcjiOH7gKp/view?usp=drive_link', video: '' },
+            { code: 'SB', title: 'SB - 17 CASTLE', image: 'https://drive.google.com/file/d/1YDUbe5tizNmiY2ju5gJAZiw4EHnpEGVt/view?usp=drive_link', video: '' },
+            { code: 'SB', title: 'SB - 18 THIEP', image: 'https://drive.google.com/file/d/1vBpjwhgpDreCFgW3Ptj6aUepjdkXD8Hg/view?usp=drive_link', video: '' },
+            // --- SA: SCRATCH ROBOT (9 bài) ---
+            { code: 'SA', title: 'SA - GREETING COLOR', image: 'https://drive.google.com/file/d/1I_o_x3QO2q20d6Zxe43xs9pVOp_Yz8BD/view?usp=drive_link', video: '' },
+            { code: 'SA', title: 'SA - HỆ TỌA ĐỘ', image: 'https://drive.google.com/file/d/1pf19DZLOZ24efFEJUk2BhfR_94u4rFdN/view?usp=drive_link', video: '' },
+            { code: 'SA', title: 'SA - HỆ TỌA ĐỘ 2', image: 'https://drive.google.com/file/d/1bwrF-2F1ImwmlD32FzekQF3DnZe11rOT/view?usp=drive_link', video: '' },
+            { code: 'SA', title: 'SA - ROBOT PHÁT CẢNH BÁO', image: 'https://drive.google.com/file/d/1T_Nr9qb6lMiH7X0lZVz8bXBRBdlNPYXz/view?usp=drive_link', video: '' },
+            { code: 'SA', title: 'SA - MÁY VẼ TRỨNG', image: 'https://drive.google.com/file/d/1eQTJsZdG4zIjBrTpM1fTeO8MT7cS-fjh/view?usp=drive_link', video: '' },
+            { code: 'SA', title: 'SA - FOOTBOT', image: 'https://drive.google.com/file/d/1vY6MbZmE75Fo6l0wfnvxHUgiMvaO1HVt/view?usp=drive_link', video: '' },
+            { code: 'SA', title: 'SA - HOI VA TRA LOI', image: 'https://drive.google.com/file/d/1L7aGT_sTjFbAt9T-hd5NwN3wIMrobGhG/view?usp=drive_link', video: '' },
+            { code: 'SA', title: 'SA - HOI VA TRA LOI UD', image: 'https://drive.google.com/file/d/1AqYjdacKPpVQaWIDIJHvnQ7YDmUIHPZK/view?usp=drive_link', video: '' },
+            { code: 'SA', title: 'SA - GAME DI CHUYỂN HỨNG TÁO', image: 'https://drive.google.com/file/d/1GJVgVMox8MdvxBxdQMEuFj1LmOC2dGpZ/view?usp=drive_link', video: '' },
+            // --- MS: MINDSTORM MỞ RỘNG (35 bài) ---
+            { code: 'MS', title: 'MS - SAMURAI', image: 'https://drive.google.com/file/d/1dZrXjmK1YSceOLeg8dbf68DnnKMU_ctT/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - GAME - JOYSTICK', image: 'https://drive.google.com/file/d/1RXChxM_UyZ3GSDImfoYu2KHZTKtyKWTk/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - SA BAN 8', image: 'https://drive.google.com/file/d/1KShJvGQoiNctyDwahwEqYJd1Vqygcn0x/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - TAY MAY GAP', image: 'https://drive.google.com/file/d/14sqdPNJpcuQsuigDR9GTUpSJVlugh8OD/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - ROBOT SIMPLE', image: 'https://drive.google.com/file/d/1Iv6PIqGITRRy0xeSDayq1Lr3uYs25_Wk/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - ROBOT DOG', image: 'https://drive.google.com/file/d/1fX-8fE0Ksq26Qg5MoNAlzi15phXpI7nO/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - SQUID ROBOT', image: 'https://drive.google.com/file/d/1KiMuchCBcNDvvkYeolq-5wou2OBllJU6/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - SIMPLE ROBOT', image: 'https://drive.google.com/file/d/1Iv6PIqGITRRy0xeSDayq1Lr3uYs25_Wk/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - INSECT ROBOT', image: 'https://drive.google.com/file/d/14aJc5HKEDnQLJXKV68e0mHZtb6odoj5T/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - SIMPLE SUMO', image: 'https://drive.google.com/file/d/1rCoryBnzQz0Fmcw-OTW0oqv1ss_PzTx-/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - BASKETBALL', image: 'https://drive.google.com/file/d/1hAbJN_oBycsykvH5kPHnc8fd5hJwoR9Z/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - TANK GRAB', image: 'https://drive.google.com/file/d/1ODzBPuEF8pS5ZZvv3dyz9jUs4ebm_9FL/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - ALPHA STORM', image: 'https://drive.google.com/file/d/1Zh8e-0fsfX4q0wAzyXUDhYd8aaFZAmo6/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - BRIDGE ROBOT', image: 'https://drive.google.com/file/d/1-FsgKXGm9WRQ2ogUHxT3w4bHpjyxtiz0/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - BOXER', image: 'https://drive.google.com/file/d/10Otlzhu5esp_zib2sEZp_i-vSKycX8PN/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - PINGPONG', image: 'https://drive.google.com/file/d/1NdIjBzt6RErSoaVVamMSwhleKPVJenLd/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - BALLOON ROBOT', image: 'https://drive.google.com/file/d/1iiTJRRW5nQ09M1t9KaI7HBkfPsBFBplU/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - COR3 2 COLOR', image: 'https://drive.google.com/file/d/1jdXDrHDYSNTRKU7XGTOFD2aPNc-B63mt/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - FOOTROBOT', image: 'https://drive.google.com/file/d/1sn2Zn_grVMGS8jSBhSoFutwA9tw-hPZM/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - ARCHERY BĂN CUNG', image: 'https://drive.google.com/file/d/1NWPqTLmxDCBRECAnMH-gw6Uiw4IDryCY/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - ROBOT DESIGN #1', image: 'https://drive.google.com/file/d/1896A8zJMQASImHANzoQg1_A55iuNWAU4/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - RILEY 3 MOTOR', image: 'https://drive.google.com/file/d/1jMvI3zpiWgAgXPTvfAxRIS1OAzwcR7G3/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - BETA DRIVE', image: '', video: '' },
+            { code: 'MS', title: 'MS - COR3 NEW', image: 'https://drive.google.com/file/d/1pJ6ywpCda48IiOOCmot3qf3h-s1BFQRj/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - EV3 REACTION ROBOT', image: 'https://drive.google.com/file/d/1h2NQuBpjprOxRn5i-OFPjRPKAk_1d-Dc/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - BALL ROLLER', image: 'https://drive.google.com/file/d/1eYe77KrCBEvvgVMX2_qsTwvWhb3L7-MX/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - BASIC FOLLOW', image: 'https://drive.google.com/file/d/1NBbrmszChOSl1GTfxdWc10KupIvDuJVG/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - SORTERBOT', image: 'https://drive.google.com/file/d/1n_YQIa8bdjsDDQPUd_BTHn0thYZAHHNv/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - BALANCE ROBOT', image: 'https://drive.google.com/file/d/1UgOnUfOOhlHw9LI8s3c1PVQ1fm57x-fh/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - SIMPLE CLOCK', image: 'https://drive.google.com/file/d/1WRQApzGZm4ee42BaKiaGnoil9-0IVBJK/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - SENBOT', image: 'https://drive.google.com/file/d/1cC3lqJ6kTJU1yUYNnANcV4TdI4LXFAbr/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - STUDIO BRICK', image: 'https://drive.google.com/file/d/1KYi0WJxf17a4ZEBaZrO9zRv4cxAgpAy_/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - TANK MARK II', image: 'https://drive.google.com/file/d/1oeSLIbQM3Cav87MvlTQjhrpdndXWIjrU/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - EGGBOT', image: 'https://drive.google.com/file/d/1D6yev536f-OHFSs395CrdoLnNGVBz-Mi/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - ROB3N', image: 'https://drive.google.com/file/d/1jGWHT3Ia4L1FFXF-dBAoEjV8ZmeXz6Ng/view?usp=drive_link', video: '' },
+            { code: 'MS', title: 'MS - MINI ALPHA ARM', image: 'https://drive.google.com/file/d/1VOPzv9SzmD_6k3k1bqtqz_AoCVVVkAL1/view?usp=drive_link', video: '' },
+            // --- MB: MICROBIT (17 bài) ---
+            { code: 'MB', title: 'MB - CHANGE FACE', image: 'https://drive.google.com/file/d/1bcnI_xfu1mxUnURKnTKuO51ekys9xYqN/view?usp=drive_link', video: '' },
+            { code: 'MB', title: 'MB - OSC FAN', image: 'https://drive.google.com/file/d/1iZxJipVbHTgkYddnD72zNH_s1EV6SPi5/view?usp=drive_link', video: '' },
+            { code: 'MB', title: 'MB - PRETTY CAR', image: '', video: '' },
+            { code: 'MB', title: 'MB - CLIP CAR', image: 'https://drive.google.com/file/d/1CsdJDpZ7i4h3_Itdkgyp_fiKYU0AoxqV/view?usp=drive_link', video: '' },
+            { code: 'MB', title: 'MB - SKIP CAR', image: 'https://drive.google.com/file/d/1bR9PZXVFT6DNY4m3vbtFKmk79LMgnUiv/view?usp=drive_link', video: '' },
+            { code: 'MB', title: 'MB - FREE STYLE', image: 'https://drive.google.com/file/d/136E061B6C9c9opkZBziePiVyb03Dd4oG/view?usp=drive_link', video: '' },
+            { code: 'MB', title: 'MB - SPIDER', image: 'https://drive.google.com/file/d/1w07T7YGSAQ1nGFB1XYZbmZrFe5I-cVw3/view?usp=drive_link', video: '' },
+            { code: 'MB', title: 'MB - LIFTING', image: 'https://drive.google.com/file/d/1cFK33YF_cDmxsRunGQ3e7_UXis3rthN5/view?usp=drive_link', video: '' },
+            { code: 'MB', title: 'MB - LED RUN', image: 'https://drive.google.com/file/d/1J34UhCmYbiA0ssy_-oes94xZcrMuxNde/view?usp=drive_link', video: '' },
+            { code: 'MB', title: 'MB - AUTO DOOR', image: 'https://drive.google.com/file/d/1PHMV7aIo67UXzOlVOVMD1mvc-esneGfI/view?usp=drive_link', video: '' },
+            { code: 'MB', title: 'MB - MICROBIT TINKERCAD 1', image: 'https://drive.google.com/file/d/15iZ1B7qAozuXE3rah21cN6YOqCSK7XAa/view?usp=drive_link', video: '' },
+            { code: 'MB', title: 'MB - CẢM BIẾN KHOẢNG CÁCH', image: 'https://drive.google.com/file/d/1zdtI3LHf_Cw6f3NqMbD0Nk_vhWoKwV0P/view?usp=drive_link', video: '' },
+            { code: 'MB', title: 'MB - ROCKER JOYSTICK', image: 'https://drive.google.com/file/d/1AeFujzbWlQYCD-IhKJNei1y57fVZ1UOT/view?usp=drive_link', video: '' },
+            { code: 'MB', title: 'MB - WALKING ROBOT', image: 'https://drive.google.com/file/d/1vkptmnfYp3DqpdecHQbkkidkquPVw3Pt/view?usp=drive_link', video: '' },
+            { code: 'MB', title: 'MB - FAN DHT SENSOR', image: 'https://drive.google.com/file/d/11HzNB8rGXURs5woGoLB5BroXguYMfCrS/view?usp=drive_link', video: '' },
+            { code: 'MB', title: 'MB - CẢM BIẾN VỚI CỬA TỰ ĐỘNG', image: 'https://drive.google.com/file/d/1FVOmUZBQvtbwjtodfAnng9c_q18esCW0/view?usp=drive_link', video: '' },
+            { code: 'MB', title: 'MB - TAY MÁY', image: 'https://drive.google.com/file/d/11hzNUviiZtfEoG29xQ8B54yTS27cwCo_/view?usp=drive_link', video: '' },
+            // --- BO: LEGO BOOST (1 bài) ---
+            { code: 'BO', title: 'BO - HUMANBOT', image: '', video: '' },
+            // --- WD: WEDO (14 bài) ---
+            { code: 'WD', title: 'WD - F1 RACE', image: 'https://drive.google.com/file/d/1L-jP5ib5FYwoe8IQNI7cUOPfbrO2UhuB/view?usp=drive_link', video: '' },
+            { code: 'WD', title: 'WD - ROBOT KEO HANG', image: 'https://drive.google.com/file/d/19OZ3fY97V0Y4XEr0lcr_kM5jyJ69YioE/view?usp=drive_link', video: '' },
+            { code: 'WD', title: 'WD - ROBOT THAM HIEM', image: 'https://drive.google.com/file/d/1of9eXSTgytp4GgZzdXMgoFLlAvwmCGIS/view?usp=drive_link', video: '' },
+            { code: 'WD', title: 'WD - BATMAN', image: 'https://drive.google.com/file/d/1roVov_NBp8orcp-GM0IBPXKrguxkT6oP/view?usp=drive_link', video: '' },
+            { code: 'WD', title: 'WD - CO CAU KEP', image: 'https://drive.google.com/file/d/1z1DG07jJR37Qw8Cou1xdz0bDEUWzJQxT/view?usp=drive_link', video: '' },
+            { code: 'WD', title: 'WD - CON BỌ ANH HÙNG', image: 'https://drive.google.com/file/d/1Rttji89P7e4oDds9C56sSYDidqKryxw6/view?usp=drive_link', video: '' },
+            { code: 'WD', title: 'WD - CHÚ GÀ CHĂM CHỈ', image: 'https://drive.google.com/file/d/1OXDOallVLu6EnDpPphOnb2iKMRoXJlRX/view?usp=drive_link', video: '' },
+            { code: 'WD', title: 'WD - RÙA YÊU BIÊN', image: 'https://drive.google.com/file/d/1oCGudTFHDpjlo-liD9G7cosM_ElH8Hk-/view?usp=drive_link', video: '' },
+            { code: 'WD', title: 'WD - MÁY VẼ TRỨNG', image: 'https://drive.google.com/file/d/1JUvbe2aLQeArv35dxM_soA2bHaTHzTlI/view?usp=drive_link', video: '' },
+            { code: 'WD', title: 'WD - MÁY BAY VẬN TẢI', image: 'https://drive.google.com/file/d/1GGufoME6BVcOV_SIEQ0jHR9eQj3SfnVB/view?usp=drive_link', video: '' },
+            { code: 'WD', title: 'WD - TÀU HƠI NƯỚC', image: 'https://drive.google.com/file/d/1ND1foJLfpZWvt56yAfyQJjTAp4PXMx7H/view?usp=drive_link', video: '' },
+            { code: 'WD', title: 'WD - TROLLEY BUS', image: 'https://drive.google.com/file/d/1eg6eHBPLS-9hivcMmLkdJxtwQIgcAqwG/view?usp=drive_link', video: '' },
+            { code: 'WD', title: 'WD - BIG RACING', image: 'https://drive.google.com/file/d/1BKkiHu1eooEu3cINH3UpS-q3m8E9LyjV/view?usp=drive_link', video: '' },
+            { code: 'WD', title: 'WD - CẢM BIẾN NGHIÊNG', image: '', video: '' },
+            // --- AR: ARDUINO (1 bài) ---
+            { code: 'AR', title: 'AR - C ++ VÀ ARDUINO IDE', image: 'https://drive.google.com/file/d/1bUUuzz5LF0_SkH5OB_vysd4YvUmiNbNb/view?usp=drive_link', video: '' },
+            // --- ST: SÁNG TẠO (6 dự án) ---
+            { code: 'ST', title: 'ST - QUANG MINH 1', image: 'https://drive.google.com/file/d/1RNsjhy7Wj0FXmXJCUWN4MGexhehBjNGR/view?usp=drive_link', video: 'https://www.youtube.com/watch?v=2B8y347pwCg' },
+            { code: 'ST', title: 'ST - MINH KHÔI 1', image: 'https://drive.google.com/file/d/1GsnLMyO6-jYIPsQYhl20UyendEvFBO9s/view?usp=drive_link', video: '' },
+            { code: 'ST', title: 'ST - MINH TRIẾT 1', image: 'https://drive.google.com/file/d/11D1yPFLKTgSDZn-ux7iqrhidDTTjWBDa/view?usp=drive_link', video: '' },
+            { code: 'ST', title: 'ST - ĐỨC TRÍ 1', image: 'https://drive.google.com/file/d/1Cabjj06Qes_u9GdsZuZhgHA_Hb4Kpnus/view?usp=drive_link', video: '' },
+            { code: 'ST', title: 'ST - LE MINH 1', image: 'https://drive.google.com/file/d/1R3AKxJNy1DhD0bCAIzM65SaiG8qV1gcZ/view?usp=drive_link', video: '' },
+            { code: 'ST', title: 'ST - THANH AN 1', image: 'https://drive.google.com/file/d/1lIrBzzYaTfgwp64CCOp61WoFbTRWW_Yc/view?usp=drive_link', video: '' }
         ];
 
-        let allLessons = [];
-        let selectedSubject = 'ALL';
+        // =========================================================================
+        // 4. TRẠNG THÁI ỨNG DỤNG (STATE)
+        // =========================================================================
+        let subjectsList = [];
+        let lessonsList = [];
+        let customSubjectCovers = {};
+        let selectedSubjectGalleryIndex = {};
+        let activeFilter = 'ALL';
+        let mediaOnlyFilter = false;
         let searchQuery = '';
-        let onlyWithMedia = false;
-        let globalLessonImages = {};
+        let sortMode = 'default';
+        let currentModalLesson = null;
 
-        function formatDriveUrl(rawUrl) {
-            if (!rawUrl) return "";
-            rawUrl = rawUrl.trim();
-            
-            let fileId = "";
-            let match = rawUrl.match(/\/d\/([^\/]+)/) || rawUrl.match(/id=([^&]+)/);
-            if (match && match[1]) {
-                fileId = match[1];
-            } else if (!rawUrl.includes("http")) {
-                fileId = rawUrl;
+        function loadCustomSubjectCovers() {
+            try {
+                const saved = localStorage.getItem(SUBJECT_COVERS_STORAGE_KEY);
+                customSubjectCovers = saved ? JSON.parse(saved) : {};
+            } catch (e) {
+                customSubjectCovers = {};
             }
-
-            return fileId ? `https://lh3.googleusercontent.com/d/${fileId}` : rawUrl;
         }
 
-        function parseSubjectInfo(rawSubject) {
-            const clean = (rawSubject || '').trim();
-            const match = clean.match(/^([A-Za-z0-9]+)\s*[-–—:]\s*(.+)$/);
-            
-            let prefix = 'OTHER';
-            let lessonTitle = clean;
+        // =========================================================================
+        // 5. TIỆN ÍCH XỬ LÝ LINK GOOGLE DRIVE, YOUTUBE & DỰ PHÒNG ĐA TẦNG
+        // =========================================================================
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
 
-            if (match) {
-                prefix = match[1].toUpperCase().trim();
-                lessonTitle = match[2].trim();
-            } else {
-                const upper = clean.toUpperCase();
-                for (const key of ['WD', 'MS', 'MB', 'SA', 'SB', 'HH']) {
-                    if (upper.startsWith(key + ' ')) {
-                        prefix = key;
-                        lessonTitle = clean.slice(key.length).trim();
-                        break;
-                    }
+        function extractDriveFileId(url) {
+            if (!url) return null;
+            const patterns = [
+                /\/file\/d\/([a-zA-Z0-9_-]+)/,
+                /\/d\/([a-zA-Z0-9_-]+)/,
+                /[?&]id=([a-zA-Z0-9_-]+)/,
+                /\/open\?id=([a-zA-Z0-9_-]+)/
+            ];
+            for (const p of patterns) {
+                const m = String(url).match(p);
+                if (m && m[1]) return m[1];
+            }
+            return null;
+        }
+
+        function extractYoutubeId(url) {
+            if (!url) return null;
+            const patterns = [
+                /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+                /[?&]v=([a-zA-Z0-9_-]{11})/
+            ];
+            for (const p of patterns) {
+                const m = String(url).match(p);
+                if (m && m[1]) return m[1];
+            }
+            return null;
+        }
+
+        function isDirectImageUrl(url) {
+            return /^https?:\/\/.+\.(jpg|jpeg|png|webp|gif|svg)(\?.*)?$/i.test(String(url || '').trim());
+        }
+
+        function handleImageFallback(imgEl, encodedCandidates) {
+            try {
+                const candidates = JSON.parse(decodeURIComponent(encodedCandidates));
+                let nextIdx = parseInt(imgEl.getAttribute('data-img-idx') || '0', 10) + 1;
+                if (nextIdx < candidates.length) {
+                    imgEl.setAttribute('data-img-idx', String(nextIdx));
+                    imgEl.src = candidates[nextIdx];
+                } else {
+                    imgEl.onerror = null;
                 }
+            } catch (e) {
+                imgEl.onerror = null;
+            }
+        }
+
+        // =========================================================================
+        // 6. TẠO MÔ TẢ TỰ ĐỘNG CHO TỪNG CHUYÊN ĐỀ DỰA TRÊN TÊN BÀI & MÃ MÔN
+        // =========================================================================
+        function buildLessonDescription(lesson) {
+            const titleUpper = lesson.title.toUpperCase();
+            if (titleUpper.includes('SUMO')) {
+                return 'Thiết kế khung gầm vững chắc, tối ưu tỷ số truyền bánh răng tạo lực đẩy lớn và lập trình cảm biến phát hiện biên sân đấu.';
+            }
+            if (titleUpper.includes('CẢM BIẾN') || titleUpper.includes('CB ')) {
+                return 'Thực hành kết nối và đọc dữ liệu cảm biến theo thời gian thực để robot tự động phản hồi với môi trường xung quanh.';
+            }
+            if (titleUpper.includes('VẼ')) {
+                return 'Ứng dụng nguyên lý cơ cấu tay máy và tọa độ hình học để lập trình robot tự động vẽ các đường nét chính xác.';
+            }
+            if (titleUpper.includes('TINKERCAD')) {
+                return 'Thiết kế sơ đồ mạch điện tử ảo và mô phỏng lập trình điều khiển vi mạch trực quan trên phần mềm Tinkercad.';
+            }
+            if (titleUpper.includes('ARDUINO') || lesson.code === 'AR') {
+                return 'Làm quen cấu trúc chương trình C++ trên Arduino IDE, điều khiển tín hiệu chân Digital/Analog và các linh kiện điện tử.';
+            }
+            if (lesson.code === 'SB') {
+                return 'Thực hành thiết kế nhân vật, lập trình logic điều khiển, xử lý va chạm và hệ thống tính điểm trò chơi trên Scratch 3.0.';
+            }
+            if (lesson.code === 'SA') {
+                return 'Lập trình Scratch 3.0 kết hợp toán học tọa độ và cảm biến tương tác để điều khiển mô hình thông minh.';
+            }
+            if (lesson.code === 'MB') {
+                return 'Lắp ráp mô hình cơ khí kết hợp bo mạch BBC Micro:bit và lập trình khối lệnh trên MakeCode.';
+            }
+            if (lesson.code === 'WD') {
+                return 'Lắp ráp mô hình sinh động với bộ LEGO WeDo 2.0, khám phá truyền động cơ học và lập trình kéo thả trực quan.';
+            }
+            if (lesson.code === 'ST') {
+                return 'Dự án sáng tạo cá nhân: học viên tự lên ý tưởng thiết kế, lắp ráp, lập trình hoàn thiện và quay video trình diễn sản phẩm.';
+            }
+            return 'Thực hành lắp ráp kết cấu cơ khí chuẩn kỹ thuật và lập trình điều khiển chuyển động tự động trên phần mềm chuyên dụng.';
+        }
+
+        // =========================================================================
+        // 7. ĐỒNG BỘ TRỰC TIẾP VỚI GOOGLE SHEETS (JSONP GVIZ API)
+        // =========================================================================
+        function fetchGvizSheet(sheetName) {
+            return new Promise((resolve) => {
+                const callbackName = 'gvizCb_' + Math.random().toString(36).slice(2) + '_' + Date.now();
+                const gvizUrl = `https://docs.google.com/spreadsheets/d/${currentSheetId}/gviz/tq?tqx=out:json;responseHandler:${callbackName}&sheet=${encodeURIComponent(sheetName)}`;
+
+                let finished = false;
+                const cleanup = () => {
+                    clearTimeout(timer);
+                    const el = document.getElementById(callbackName);
+                    if (el) el.remove();
+                    delete window[callbackName];
+                };
+
+                const timer = setTimeout(() => {
+                    if (finished) return;
+                    finished = true;
+                    cleanup();
+                    resolve({ ok: false, table: null });
+                }, 6500);
+
+                window[callbackName] = function(response) {
+                    if (finished) return;
+                    finished = true;
+                    cleanup();
+                    if (!response || response.status === 'error' || !response.table) {
+                        resolve({ ok: false, table: null });
+                    } else {
+                        resolve({ ok: true, table: response.table });
+                    }
+                };
+
+                const script = document.createElement('script');
+                script.id = callbackName;
+                script.src = gvizUrl;
+                script.onerror = function() {
+                    if (finished) return;
+                    finished = true;
+                    cleanup();
+                    resolve({ ok: false, table: null });
+                };
+                document.body.appendChild(script);
+            });
+        }
+
+        function normalizeVietnamese(str) {
+            return String(str || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd');
+        }
+
+        function findColIndex(cols, keywords) {
+            for (let i = 0; i < cols.length; i++) {
+                const label = normalizeVietnamese(cols[i].label || '');
+                if (keywords.some(kw => label.includes(kw))) return i;
+            }
+            return -1;
+        }
+
+        // Phân tích sheet "DANH SACH HS" (chỉ lấy SUBJECT, LINK IMAGE, LINK VIDEO — bỏ qua cột cá nhân)
+        function parseLessonsTable(table) {
+            const cols = table.cols || [];
+            const rows = table.rows || [];
+
+            const idxSubject = findColIndex(cols, ['subject', 'mon hoc', 'bai hoc', 'chu de']);
+            const idxImage = findColIndex(cols, ['link image', 'image', 'anh', 'hinh']);
+            const idxVideo = findColIndex(cols, ['link video', 'video']);
+
+            const map = new Map();
+
+            rows.forEach((row) => {
+                if (!row || !row.c) return;
+                const getCell = (i) => (i >= 0 && row.c[i] && row.c[i].v !== null && row.c[i].v !== undefined) ? String(row.c[i].v).trim() : '';
+
+                let subject = getCell(idxSubject);
+                let image = getCell(idxImage);
+                let video = getCell(idxVideo);
+
+                // Quét linh hoạt theo định dạng nếu tiêu đề cột thay đổi
+                row.c.forEach((cell, cIdx) => {
+                    if (!cell || cell.v === null || cell.v === undefined) return;
+                    const val = String(cell.v).trim();
+                    if (!val) return;
+                    if (!subject && /^[A-Z]{2}\s*[-–]/i.test(val)) {
+                        subject = val.toUpperCase();
+                    } else if (val.includes('drive.google.com') || isDirectImageUrl(val)) {
+                        if (!image) image = val;
+                    } else if (val.includes('youtube.com') || val.includes('youtu.be')) {
+                        if (!video) video = val;
+                    }
+                });
+
+                if (!subject || subject.toUpperCase() === 'SUBJECT') return;
+
+                const normTitle = subject.toUpperCase();
+                const codeMatch = normTitle.match(/^([A-Z]{2})\s*[-–]/);
+                const code = codeMatch ? codeMatch[1] : 'MS';
+
+                if (!map.has(normTitle)) {
+                    map.set(normTitle, {
+                        code,
+                        title: normTitle,
+                        image: image || '',
+                        video: video || ''
+                    });
+                } else {
+                    const item = map.get(normTitle);
+                    if (image && !item.image) item.image = image;
+                    if (video && !item.video) item.video = video;
+                }
+            });
+
+            return Array.from(map.values());
+        }
+
+        async function syncFromGoogleSheet(showNotification = false) {
+            const refreshIcon = document.getElementById('refreshIcon');
+            if (refreshIcon) refreshIcon.classList.add('animate-spin');
+
+            updateStatusBadge('loading', 'Đang đồng bộ GSheet...');
+
+            const [subjectsRes, lessonsRes] = await Promise.all([
+                fetchGvizSheet(currentSubjectsSheet),
+                fetchGvizSheet(currentLessonsSheet)
+            ]);
+
+            if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+
+            if (!subjectsRes.ok && !lessonsRes.ok) {
+                document.getElementById('fallbackNotice').classList.remove('hidden');
+                updateStatusBadge('fallback', `Dữ liệu học liệu sẵn (${lessonsList.length} bài)`);
+                updateLastSyncTime();
+                if (showNotification) {
+                    showToast('Sheet chưa bật chia sẻ công khai — Đang hiển thị dữ liệu chuẩn hóa.');
+                }
+                return;
             }
 
-            let mappedKey = prefix;
-            if (prefix === 'EV3' || prefix === 'MINDSTORMS') mappedKey = 'MS';
-            else if (prefix === 'WEDO') mappedKey = 'WD';
-            else if (prefix === 'MICROBIT' || prefix === 'MICRO:BIT') mappedKey = 'MB';
-            else if (prefix === 'SPIKE' || prefix === 'SP') mappedKey = 'SA';
-            else if (prefix === 'SCRATCH') mappedKey = 'SB';
-            else if (!SUBJECT_CONFIG[prefix]) {
-                mappedKey = 'OTHER';
+            if (subjectsRes.ok && subjectsRes.table) {
+                const parsedSubj = parseSubjectsTable(subjectsRes.table);
+                if (parsedSubj.length > 0) subjectsList = parsedSubj;
             }
 
+            if (lessonsRes.ok && lessonsRes.table) {
+                const parsedLess = parseLessonsTable(lessonsRes.table);
+                if (parsedLess.length > 0) lessonsList = parsedLess;
+            }
+
+            document.getElementById('fallbackNotice').classList.add('hidden');
+            document.getElementById('sheetSyncInfo').textContent = `Đã đồng bộ trực tiếp: ${currentSubjectsSheet} & ${currentLessonsSheet}`;
+            updateStatusBadge('live', `Live GSheet (${subjectsList.length} môn • ${lessonsList.length} bài)`);
+            updateLastSyncTime();
+            renderAll();
+
+            if (showNotification) {
+                showToast(`Đã cập nhật ${subjectsList.length} môn học & ${lessonsList.length} chuyên đề từ Google Sheet!`);
+            }
+        }
+
+        function updateStatusBadge(state, text) {
+            const badge = document.getElementById('statusBadge');
+            const dot = document.getElementById('statusDot');
+            const label = document.getElementById('statusText');
+            label.textContent = text;
+
+            if (state === 'live') {
+                badge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+            } else if (state === 'loading') {
+                badge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200';
+                dot.className = 'w-2 h-2 rounded-full bg-blue-500 animate-ping';
+            } else {
+                badge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200';
+                dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+            }
+        }
+
+        function updateLastSyncTime() {
+            const now = new Date();
+            const t = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            document.getElementById('lastSyncTime').textContent = `Cập nhật: ${t}`;
+        }
+
+        // =========================================================================
+        // 8. RENDER PHẦN 1 (9 MÔN HỌC) & PHẦN 2 (THƯ VIỆN CHUYÊN ĐỀ)
+        // =========================================================================
+        function formatBulletLines(rawContent) {
+            return String(rawContent || '')
+                .split(/\r?\n/)
+                .map(line => line.trim().replace(/^[•\-*]\s*/, ''))
+                .filter(Boolean);
+        }
+
+        function generateLessonSvgCover(lesson) {
+            const theme = SUBJECT_THEME[lesson.code] || SUBJECT_THEME['MS'];
+            const subjectObj = subjectsList.find(s => s.code === lesson.code);
+            const subjectName = subjectObj ? subjectObj.name : lesson.code;
+            const [c1, c2] = theme.gradient;
+            const cleanTitle = lesson.title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const badgeText = `${lesson.code} • ${subjectName}`;
+
+            const svg = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+                <defs>
+                    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="${c1}"/>
+                        <stop offset="100%" stop-color="${c2}"/>
+                    </linearGradient>
+                    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+                        <circle cx="2" cy="2" r="1.5" fill="rgba(255,255,255,0.18)"/>
+                    </pattern>
+                </defs>
+                <rect width="800" height="450" fill="url(#g)"/>
+                <rect width="800" height="450" fill="url(#dots)"/>
+                <circle cx="690" cy="95" r="120" fill="rgba(255,255,255,0.09)"/>
+                <circle cx="690" cy="95" r="78" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="3" stroke-dasharray="10 8"/>
+                <circle cx="110" cy="390" r="95" fill="rgba(15,23,42,0.14)"/>
+
+                <rect x="48" y="46" width="240" height="36" rx="18" fill="rgba(15,23,42,0.34)"/>
+                <text x="168" y="69" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">${badgeText}</text>
+
+                <g transform="translate(615, 235)" opacity="0.22">
+                    <rect x="0" y="20" width="110" height="85" rx="22" fill="#ffffff"/>
+                    <circle cx="35" cy="58" r="11" fill="#0f172a"/>
+                    <circle cx="75" cy="58" r="11" fill="#0f172a"/>
+                    <rect x="35" y="82" width="40" height="8" rx="4" fill="#0f172a"/>
+                    <line x1="55" y1="0" x2="55" y2="20" stroke="#ffffff" stroke-width="6"/>
+                    <circle cx="55" cy="0" r="8" fill="#ffffff"/>
+                </g>
+
+                <text x="48" y="226" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-size="33" font-weight="800" fill="#ffffff">
+                    ${cleanTitle.length > 29 ? cleanTitle.substring(0, 29) + '...' : cleanTitle}
+                </text>
+                <text x="48" y="268" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" fill="rgba(255,255,255,0.92)">
+                    Chuyên đề thực hành STEM Robotics &amp; Coding
+                </text>
+
+                <rect x="48" y="365" width="220" height="34" rx="10" fill="rgba(255,255,255,0.18)"/>
+                <text x="64" y="387" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#ffffff">
+                    STEM Robotics Academy
+                </text>
+            </svg>`;
+
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        // Tạo ảnh bìa vector SVG riêng cho từng MÔN HỌC (Cấp 4 fallback)
+        function generateSubjectSvgCover(subj) {
+            const theme = SUBJECT_THEME[subj.code] || SUBJECT_THEME['MS'];
+            const [c1, c2] = theme.gradient;
+            const cleanName = (subj.name || subj.code).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const cleanTools = (subj.tools || 'STEM Robotics & Coding').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+            const svg = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+                <defs>
+                    <linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="${c1}"/>
+                        <stop offset="100%" stop-color="${c2}"/>
+                    </linearGradient>
+                    <pattern id="sgrid" width="36" height="36" patternUnits="userSpaceOnUse">
+                        <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="800" height="450" fill="url(#sg)"/>
+                <rect width="800" height="450" fill="url(#sgrid)"/>
+                <circle cx="680" cy="110" r="145" fill="rgba(255,255,255,0.1)"/>
+                <circle cx="680" cy="110" r="95" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="3" stroke-dasharray="12 8"/>
+                <circle cx="95" cy="395" r="110" fill="rgba(15,23,42,0.16)"/>
+
+                <rect x="48" y="44" width="165" height="38" rx="19" fill="rgba(15,23,42,0.36)"/>
+                <text x="130" y="68" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#ffffff" text-anchor="middle">MÃ MÔN: ${subj.code}</text>
+
+                <g transform="translate(605, 220)" opacity="0.26">
+                    <rect x="10" y="10" width="115" height="95" rx="24" fill="#ffffff"/>
+                    <circle cx="46" cy="52" r="12" fill="#0f172a"/>
+                    <circle cx="88" cy="52" r="12" fill="#0f172a"/>
+                    <rect x="42" y="78" width="50" height="10" rx="5" fill="#0f172a"/>
+                </g>
+
+                <text x="48" y="215" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-size="42" font-weight="800" fill="#ffffff">
+                    ${cleanName}
+                </text>
+                <text x="48" y="262" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="500" fill="rgba(255,255,255,0.92)">
+                    ${cleanTools.length > 48 ? cleanTools.substring(0, 48) + '...' : cleanTools}
+                </text>
+
+                <rect x="48" y="362" width="265" height="36" rx="12" fill="rgba(255,255,255,0.2)"/>
+                <text x="66" y="385" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">
+                    Chương Trình Đào Tạo STEM
+                </text>
+            </svg>`;
+
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        function buildDriveCandidateUrls(rawUrlOrId, fallbackSvg) {
+            const candidates = [];
+            const raw = (rawUrlOrId || '').trim();
+            const driveId = extractDriveFileId(raw) || (/^[a-zA-Z0-9_-]{20,}$/.test(raw) ? raw : null);
+
+            if (driveId) {
+                candidates.push(`https://drive.google.com/thumbnail?id=${driveId}&sz=w1000`);
+                candidates.push(`https://lh3.googleusercontent.com/d/${driveId}=w1000`);
+                candidates.push(`https://drive.google.com/uc?export=view&id=${driveId}`);
+            } else if (isDirectImageUrl(raw)) {
+                candidates.push(raw);
+            }
+            candidates.push(fallbackSvg);
             return {
-                subjectKey: mappedKey,
-                rawPrefix: prefix,
-                lessonTitle: lessonTitle || clean,
-                fullRaw: clean
+                candidates,
+                hasRealUrl: Boolean(driveId || isDirectImageUrl(raw)),
+                viewUrl: driveId
+                    ? `https://drive.google.com/file/d/${driveId}/view`
+                    : (isDirectImageUrl(raw) ? raw : `https://docs.google.com/spreadsheets/d/${currentSheetId}/edit`)
             };
         }
 
-        function generateSmartDescription(title, subjectKey) {
-            return `Bài học thực hành ${title} giúp học viên phát triển tư duy logic, kỹ năng lắp ráp cơ khí và lập trình điều khiển trực quan.`;
-        }
+        // Xây dựng bộ sưu tập ảnh đại diện 4 cấp cho từng MÔN HỌC
+        function getSubjectMediaGallery(subj) {
+            const fallbackSvg = generateSubjectSvgCover(subj);
+            const gallery = [];
+            const seenKeys = new Set();
 
-        async function syncFromGoogleSheetAPI(isManual = false) {
-            const statusDot = document.getElementById('syncStatusDot');
-            const statusText = document.getElementById('syncStatusText');
-            const refreshIcon = document.getElementById('refreshIcon');
-            const offlineNotice = document.getElementById('offlineNotice');
+            const pushItem = (rawLink, label, sourceBadge, sourceType) => {
+                const clean = (rawLink || '').trim();
+                if (!clean) return;
+                const key = extractDriveFileId(clean) || clean;
+                if (seenKeys.has(key)) return;
+                seenKeys.add(key);
 
-            statusDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
-            statusText.textContent = 'Đang đồng bộ dữ liệu từ Google Apps Script API...';
-            if (refreshIcon) refreshIcon.classList.add('animate-spin');
-
-            try {
-                const response = await fetch(CONFIG_API_URL);
-                const masterData = await response.json();
-
-                if (refreshIcon) refreshIcon.classList.remove('animate-spin');
-
-                globalLessonImages = masterData.lessonImages || {};
-                let rawLessonNames = new Set();
-
-                if (masterData.scoreList && Array.isArray(masterData.scoreList)) {
-                    masterData.scoreList.forEach(item => {
-                        let subj = item["Bài Học"] || item["SUBJECT"];
-                        if (subj) rawLessonNames.add(subj.toString().trim());
+                const built = buildDriveCandidateUrls(clean, fallbackSvg);
+                if (built.hasRealUrl) {
+                    gallery.push({
+                        label,
+                        sourceBadge,
+                        sourceType,
+                        thumbnailUrl: built.candidates[0],
+                        candidates: built.candidates,
+                        viewUrl: built.viewUrl,
+                        isSvgFallback: false
                     });
                 }
-                
-                Object.keys(globalLessonImages).forEach(k => rawLessonNames.add(k));
+            };
 
-                if (rawLessonNames.size === 0) {
-                    FALLBACK_LESSONS_RAW.forEach(l => rawLessonNames.add(l));
-                }
-
-                buildLessonsList(Array.from(rawLessonNames));
-
-                statusDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-                statusText.textContent = `Đã đồng bộ thành công (${allLessons.length} bài học)`;
-                offlineNotice.classList.add('hidden');
-                document.getElementById('lastUpdatedFooter').textContent = `Cập nhật lúc ${new Date().toLocaleTimeString('vi-VN')}`;
-
-            } catch (error) {
-                console.warn("Lỗi kết nối API Google Apps Script, dùng dữ liệu dự phòng:", error);
-                if (refreshIcon) refreshIcon.classList.remove('animate-spin');
-                
-                buildLessonsList(FALLBACK_LESSONS_RAW);
-                statusDot.className = 'w-2 h-2 rounded-full bg-sky-400';
-                statusText.textContent = `Sử dụng dữ liệu tích hợp sẵn`;
-                offlineNotice.classList.remove('hidden');
+            // Cấp 1a: Link tùy chỉnh người dùng nhập nhanh trên trình duyệt
+            if (customSubjectCovers[subj.code]) {
+                pushItem(
+                    customSubjectCovers[subj.code],
+                    `Ảnh đại diện ${subj.name}`,
+                    'Ảnh đại diện Môn học (Tùy chỉnh)',
+                    'custom'
+                );
             }
 
-            updateUI();
+            // Cấp 1b: Link riêng từ cột LINK IMAGE / HÌNH ẢNH trong sheet MÔN HỌC
+            if (subj.image) {
+                pushItem(
+                    subj.image,
+                    `Ảnh bìa môn ${subj.name}`,
+                    'Ảnh đại diện Môn học (GSheet)',
+                    'sheet'
+                );
+            }
+
+            // Cấp 2a: Ảnh đại diện mặc định của từng môn học
+            if (subj.defaultDriveId) {
+                pushItem(
+                    `https://drive.google.com/file/d/${subj.defaultDriveId}/view`,
+                    `Mô hình tiêu biểu ${subj.name}`,
+                    'Ảnh mô hình tiêu biểu',
+                    'sample'
+                );
+            }
+
+            // Cấp 2b: Lấy thêm tối đa 3 ảnh dự án thực tế tiêu biểu thuộc phân môn đó từ DANH SACH HS
+            const subjectLessonsWithPhotos = lessonsList.filter(l => l.code === subj.code && l.image);
+            for (const less of subjectLessonsWithPhotos) {
+                if (gallery.length >= 4) break;
+                pushItem(
+                    less.image,
+                    less.title,
+                    'Ảnh mô hình tiêu biểu',
+                    'lesson'
+                );
+            }
+
+            // Cấp 4: Nếu không có bất kỳ ảnh Drive nào (VD: BO, HH), dùng ảnh minh họa SVG STEM
+            if (gallery.length === 0) {
+                gallery.push({
+                    label: `${subj.code} - ${subj.name}`,
+                    sourceBadge: 'Ảnh minh họa STEM',
+                    sourceType: 'svg',
+                    thumbnailUrl: fallbackSvg,
+                    candidates: [fallbackSvg],
+                    viewUrl: `https://docs.google.com/spreadsheets/d/${currentSheetId}/edit`,
+                    isSvgFallback: true
+                });
+            }
+
+            const selectedIdx = Math.min(selectedSubjectGalleryIndex[subj.code] || 0, gallery.length - 1);
+            return {
+                items: gallery,
+                activeItem: gallery[selectedIdx],
+                activeIndex: selectedIdx,
+                fallbackSvg
+            };
         }
 
-        function buildLessonsList(rawNames) {
-            const lessonMap = new Map();
+        function switchSubjectGalleryImage(code, idx) {
+            selectedSubjectGalleryIndex[code] = idx;
+            renderSubjectsSection();
+            lucide.createIcons();
+        }
 
-            rawNames.forEach((name, idx) => {
-                if (!name || name.toUpperCase() === 'SUBJECT') return;
+        function getLessonMedia(lesson) {
+            const fallbackSvg = generateLessonSvgCover(lesson);
+            const built = buildDriveCandidateUrls(lesson.image, fallbackSvg);
+            const videoUrl = (lesson.video || '').trim();
+            const youtubeId = extractYoutubeId(videoUrl);
 
-                const parsed = parseSubjectInfo(name);
-                const key = parsed.fullRaw.toUpperCase();
-                
-                let rawImg = globalLessonImages[name] || globalLessonImages[parsed.fullRaw] || "";
-                let displayImg = formatDriveUrl(rawImg);
+            return {
+                thumbnailUrl: built.candidates[0],
+                candidates: built.candidates,
+                hasDrivePhoto: built.hasRealUrl,
+                driveViewUrl: built.viewUrl,
+                videoUrl,
+                youtubeId,
+                fallbackSvg
+            };
+        }
 
-                if (!lessonMap.has(key)) {
-                    lessonMap.set(key, {
-                        id: `lesson_${idx}`,
-                        subjectKey: parsed.subjectKey,
-                        title: parsed.lessonTitle,
-                        fullRaw: parsed.fullRaw,
-                        description: generateSmartDescription(parsed.lessonTitle, parsed.subjectKey),
-                        rawImageUrl: rawImg,
-                        displayImageUrl: displayImg,
-                        hasMedia: Boolean(displayImg)
+        // Phân tích sheet "MÔN HỌC" (MÃ MÔN, TÊN MÔN, NỘI DUNG MÔN, LINK IMAGE / HÌNH ẢNH)
+        function parseSubjectsTable(table) {
+            const cols = table.cols || [];
+            const rows = table.rows || [];
+
+            const idxCode = findColIndex(cols, ['ma mon', 'code', 'ma']);
+            const idxName = findColIndex(cols, ['ten mon', 'name', 'mon hoc']);
+            const idxContent = findColIndex(cols, ['noi dung', 'content', 'mo ta']);
+            const idxImage = findColIndex(cols, ['link image', 'hinh anh', 'image', 'anh dai dien', 'banner', 'anh']);
+
+            const parsedMap = new Map();
+            DEFAULT_SUBJECTS.forEach(s => parsedMap.set(s.code, { ...s }));
+
+            rows.forEach((row) => {
+                if (!row || !row.c) return;
+                const getCell = (i) => (i >= 0 && row.c[i] && row.c[i].v !== null && row.c[i].v !== undefined) ? String(row.c[i].v).trim() : '';
+
+                const rawCode = getCell(idxCode >= 0 ? idxCode : 0).toUpperCase();
+                const rawName = getCell(idxName >= 0 ? idxName : 1);
+                const rawContent = getCell(idxContent >= 0 ? idxContent : 2);
+                let rawImage = idxImage >= 0 ? getCell(idxImage) : '';
+
+                // Quét thêm các ô khác trên hàng nếu người dùng thêm cột ảnh mà chưa đặt đúng tên header
+                if (!rawImage) {
+                    row.c.forEach((cell) => {
+                        if (!cell || cell.v === null || cell.v === undefined) return;
+                        const val = String(cell.v).trim();
+                        if (val.includes('drive.google.com') || isDirectImageUrl(val)) {
+                            rawImage = val;
+                        }
+                    });
+                }
+
+                if (!rawCode || rawCode === 'MÃ MÔN') return;
+
+                const existing = parsedMap.get(rawCode);
+                if (existing) {
+                    if (rawName) existing.name = rawName;
+                    if (rawContent) existing.rawContent = rawContent;
+                    if (rawImage) existing.image = rawImage;
+                } else {
+                    parsedMap.set(rawCode, {
+                        code: rawCode,
+                        name: rawName || rawCode,
+                        tools: 'Chương trình thực hành STEM Robotics & Coding',
+                        ageGroup: 'Học viên STEM',
+                        image: rawImage || '',
+                        defaultDriveId: '',
+                        rawContent: rawContent || 'Lắp ráp mô hình & Lập trình điều khiển thực hành'
                     });
                 }
             });
 
-            allLessons = Array.from(lessonMap.values());
+            return Array.from(parsedMap.values());
         }
+        function renderSubjectsSection() {
+            const grid = document.getElementById('subjectsGrid');
+            grid.innerHTML = subjectsList.map((subj) => {
+                const theme = SUBJECT_THEME[subj.code] || SUBJECT_THEME['MS'];
+                const count = lessonsList.filter(l => l.code === subj.code).length;
+                const bullets = formatBulletLines(subj.rawContent);
+                const mediaGallery = getSubjectMediaGallery(subj);
+                const activeMedia = mediaGallery.activeItem;
+                const candidatesEncoded = encodeURIComponent(JSON.stringify(activeMedia.candidates));
 
-        function updateUI() {
-            updateStats();
-            renderSubjectSelect();
-            updateSubjectBanner();
-            renderLessonsGrid();
-            lucide.createIcons();
-        }
+                const sourceBadgeClass = activeMedia.sourceType === 'sheet' || activeMedia.sourceType === 'custom'
+                    ? 'bg-emerald-600/90 text-white border-emerald-400/40'
+                    : (activeMedia.isSvgFallback
+                        ? 'bg-slate-900/80 text-slate-100 border-white/15'
+                        : 'bg-blue-600/90 text-white border-blue-400/40');
 
-        function updateStats() {
-            const uniqueSubjects = new Set(allLessons.map(l => l.subjectKey));
-            const mediaCount = allLessons.filter(l => l.hasMedia).length;
+                return `
+                <article class="card-lift bg-white rounded-3xl border border-slate-200/90 overflow-hidden flex flex-col justify-between shadow-xs group">
+                    <div>
+                        <!-- Cấp 1-4: Khung Banner Ảnh Đại Diện 16:9 Nổi Bật Cho Từng Môn Học -->
+                        <div class="relative aspect-video bg-slate-900 overflow-hidden">
+                            <img
+                                src="${activeMedia.thumbnailUrl}"
+                                alt="Ảnh đại diện môn ${escapeHtml(subj.name)}"
+                                loading="lazy"
+                                data-img-idx="0"
+                                onerror="handleImageFallback(this, '${candidatesEncoded}')"
+                                onclick="openSubjectDetailModal('${escapeHtml(subj.code)}')"
+                                class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition-transform duration-500"
+                            />
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent pointer-events-none"></div>
 
-            document.getElementById('statTotalLessons').textContent = allLessons.length;
-            document.getElementById('statTotalSubjects').textContent = uniqueSubjects.size;
-            document.getElementById('statMediaLessons').textContent = mediaCount;
-        }
+                            <!-- Top Left: Huy hiệu trạng thái nguồn ảnh -->
+                            <div class="absolute top-3 left-3 flex items-center gap-1.5 pointer-events-none">
+                                <span class="px-2.5 py-1 rounded-xl text-[11px] font-bold backdrop-blur-md border shadow-xs flex items-center gap-1 ${sourceBadgeClass}">
+                                    <i data-lucide="${activeMedia.isSvgFallback ? 'sparkles' : 'image'}" class="w-3 h-3"></i>
+                                    <span>${escapeHtml(activeMedia.sourceBadge)}</span>
+                                </span>
+                            </div>
 
-        function renderSubjectSelect() {
-            const selectEl = document.getElementById('subjectSelect');
-            const counts = { ALL: allLessons.length };
-            allLessons.forEach(l => { counts[l.subjectKey] = (counts[l.subjectKey] || 0) + 1; });
+                            <!-- Top Right: Nút phóng to chi tiết môn & Mở ảnh gốc Drive -->
+                            <div class="absolute top-3 right-3 flex items-center gap-1.5">
+                                <button
+                                    onclick="openSubjectDetailModal('${escapeHtml(subj.code)}')"
+                                    title="Phóng to ảnh & Chi tiết môn học"
+                                    class="p-2 rounded-xl bg-slate-900/75 hover:bg-blue-600 text-white backdrop-blur-md border border-white/15 transition cursor-pointer"
+                                >
+                                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <a
+                                    href="${activeMedia.viewUrl}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    title="Mở ảnh gốc trên Google Drive"
+                                    class="p-2 rounded-xl bg-slate-900/75 hover:bg-emerald-600 text-white backdrop-blur-md border border-white/15 transition"
+                                >
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
 
-            const preferredOrder = ['ALL', 'WD', 'MS', 'MB', 'SA', 'SB', 'HH'];
-            const existingKeys = Object.keys(counts).filter(k => k !== 'ALL');
-            const sortedKeys = ['ALL', ...preferredOrder.filter(k => k !== 'ALL' && existingKeys.includes(k)), ...existingKeys.filter(k => !preferredOrder.includes(k))];
+                            <!-- Bottom Overlay: Tên mô hình đang hiển thị & Số lượng chuyên đề -->
+                            <div class="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-2 pointer-events-none">
+                                <div class="min-w-0">
+                                    <p class="text-[11px] font-medium text-slate-200 truncate">
+                                        ${escapeHtml(activeMedia.label)}
+                                    </p>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-xl bg-white/95 text-slate-900 text-xs font-extrabold shadow-xs shrink-0">
+                                    ${count} bài học
+                                </span>
+                            </div>
+                        </div>
 
-            selectEl.innerHTML = sortedKeys.map(key => {
-                const count = counts[key] || 0;
-                const label = key === 'ALL' ? `-- Tất cả môn học (${count}) --` : `${SUBJECT_CONFIG[key]?.name || key} (${count})_`;
-                const cleanLabel = label.replace('_', '');
-                const isSelected = selectedSubject === key ? 'selected' : '';
-                return `<option value="${key}" ${isSelected}>${cleanLabel}</option>`;
+                        <!-- Mini Gallery 3-4 ảnh nhỏ chuyển đổi nhanh ngay dưới ảnh chính -->
+                        ${mediaGallery.items.length > 1 ? `
+                            <div class="px-5 pt-3 pb-1 flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-semibold text-slate-400">Xem nhanh ảnh môn:</span>
+                                <div class="flex items-center gap-1.5">
+                                    ${mediaGallery.items.map((item, idx) => {
+                                        const isSelected = idx === mediaGallery.activeIndex;
+                                        const thumbCand = encodeURIComponent(JSON.stringify(item.candidates));
+                                        return `
+                                        <button
+                                            onclick="switchSubjectGalleryImage('${escapeHtml(subj.code)}', ${idx})"
+                                            title="${escapeHtml(item.label)}"
+                                            class="relative w-12 h-8 rounded-lg overflow-hidden border-2 transition cursor-pointer ${isSelected ? 'border-blue-600 ring-2 ring-blue-500/25 scale-105' : 'border-slate-200 opacity-75 hover:opacity-100'}"
+                                        >
+                                            <img
+                                                src="${item.thumbnailUrl}"
+                                                alt="${escapeHtml(item.label)}"
+                                                data-img-idx="0"
+                                                onerror="handleImageFallback(this, '${thumbCand}')"
+                                                class="w-full h-full object-cover"
+                                            />
+                                        </button>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        <!-- Subject Header & Curriculum Content -->
+                        <div class="p-6 ${mediaGallery.items.length > 1 ? 'pt-3.5' : 'pt-5'} space-y-4">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-2xl ${theme.iconBg} flex items-center justify-center shrink-0">
+                                        <i data-lucide="${theme.icon}" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold border ${theme.badge}">
+                                                ${escapeHtml(subj.code)}
+                                            </span>
+                                            <span class="text-xs font-medium text-slate-400">${escapeHtml(subj.ageGroup || '')}</span>
+                                        </div>
+                                        <h3 onclick="openSubjectDetailModal('${escapeHtml(subj.code)}')" class="font-display text-lg font-extrabold text-slate-900 mt-1 cursor-pointer hover:text-blue-600 transition">
+                                            ${escapeHtml(subj.name)}
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tools / Software Pill -->
+                            <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-100 text-xs font-medium text-slate-600 flex items-center gap-2">
+                                <i data-lucide="wrench" class="w-3.5 h-3.5 text-blue-600 shrink-0"></i>
+                                <span class="line-clamp-1" title="${escapeHtml(subj.tools)}">${escapeHtml(subj.tools)}</span>
+                            </div>
+
+                            <!-- Curriculum Bullet Points -->
+                            <div class="space-y-2">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Nội dung trọng tâm:</p>
+                                <ul class="space-y-1.5">
+                                    ${bullets.map(b => `
+                                        <li class="flex items-start gap-2 text-xs sm:text-[13px] text-slate-700 leading-snug">
+                                            <i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+                                            <span>${escapeHtml(b)}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Action -->
+                    <div class="px-6 pb-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <button
+                            onclick="openSubjectDetailModal('${escapeHtml(subj.code)}')"
+                            class="px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer shrink-0"
+                        >
+                            Chi tiết môn
+                        </button>
+                        <button
+                            onclick="selectSubjectAndScroll('${escapeHtml(subj.code)}')"
+                            class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-slate-900 text-white border border-transparent ${theme.btnHover} transition cursor-pointer"
+                        >
+                            <span>Xem ${count} bài học</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+                `;
             }).join('');
         }
 
-        function onSubjectSelectChange(val) {
-            selectedSubject = val;
-            updateSubjectBanner();
-            renderLessonsGrid();
-            lucide.createIcons();
-        }
+        function renderFilterPills() {
+            const container = document.getElementById('filterPillsContainer');
+            const totalCount = lessonsList.length;
 
-        function updateSubjectBanner() {
-            const titleEl = document.getElementById('subjectBannerTitle');
-            const badgeEl = document.getElementById('subjectBannerBadge');
-            const descEl = document.getElementById('subjectBannerDesc');
-            const iconBox = document.getElementById('subjectBannerIcon');
+            const allBtnClass = activeFilter === 'ALL'
+                ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
 
-            if (selectedSubject === 'ALL') {
-                titleEl.textContent = 'Tất Cả Chương Trình Học STEM Robotics & Lập Trình';
-                badgeEl.textContent = `${allLessons.length} bài học`;
-                descEl.textContent = 'Danh sách đầy đủ toàn bộ các chủ đề thực hành lắp ráp robot, lập trình điều khiển.';
-                iconBox.innerHTML = `<i data-lucide="layers" class="w-7 h-7"></i>`;
-            } else {
-                const cfg = SUBJECT_CONFIG[selectedSubject] || SUBJECT_CONFIG['OTHER'];
-                const count = allLessons.filter(l => l.subjectKey === selectedSubject).length;
-                titleEl.textContent = cfg.name;
-                badgeEl.textContent = `Mã môn: ${cfg.code} • ${count} bài`;
-                descEl.textContent = cfg.description;
-                iconBox.innerHTML = `<i data-lucide="${cfg.icon}" class="w-7 h-7"></i>`;
-            }
-        }
+            let html = `
+                <button onclick="setFilter('ALL')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer inline-flex items-center gap-1.5 ${allBtnClass}">
+                    <span>Tất cả môn</span>
+                    <span class="px-1.5 py-0.5 rounded-md text-[11px] font-bold ${activeFilter === 'ALL' ? 'bg-white/20 text-white' : 'bg-white text-slate-700'}">${totalCount}</span>
+                </button>
+            `;
 
-        function removeVietnameseTones(str) {
-            return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+            subjectsList.forEach((subj) => {
+                const count = lessonsList.filter(l => l.code === subj.code).length;
+                const isActive = activeFilter === subj.code;
+                const btnClass = isActive
+                    ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+
+                html += `
+                    <button onclick="setFilter('${escapeHtml(subj.code)}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer inline-flex items-center gap-1.5 ${btnClass}">
+                        <span>${escapeHtml(subj.code)} &bull; ${escapeHtml(subj.name)}</span>
+                        <span class="px-1.5 py-0.5 rounded-md text-[11px] font-bold ${isActive ? 'bg-white/20 text-white' : 'bg-white text-slate-700'}">${count}</span>
+                    </button>
+                `;
+            });
+
+            container.innerHTML = html;
         }
 
         function getFilteredLessons() {
-            const normQuery = removeVietnameseTones(searchQuery.trim());
-            return allLessons.filter(lesson => {
-                if (selectedSubject !== 'ALL' && lesson.subjectKey !== selectedSubject) return false;
-                if (onlyWithMedia && !lesson.hasMedia) return false;
-                if (normQuery) {
-                    const haystack = removeVietnameseTones(`${lesson.title} ${lesson.fullRaw}`);
-                    if (!haystack.includes(normQuery)) return false;
-                }
-                return true;
-            });
+            let filtered = lessonsList.map((item, originalIndex) => ({ ...item, originalIndex }));
+
+            if (activeFilter !== 'ALL') {
+                filtered = filtered.filter(l => l.code === activeFilter);
+            }
+
+            if (mediaOnlyFilter) {
+                filtered = filtered.filter(l => Boolean((l.image || '').trim() || (l.video || '').trim()));
+            }
+
+            if (searchQuery) {
+                const q = normalizeVietnamese(searchQuery);
+                filtered = filtered.filter(l => {
+                    const subjObj = subjectsList.find(s => s.code === l.code);
+                    const subjName = subjObj ? subjObj.name : '';
+                    return normalizeVietnamese(l.title).includes(q)
+                        || normalizeVietnamese(l.code).includes(q)
+                        || normalizeVietnamese(subjName).includes(q);
+                });
+            }
+
+            if (sortMode === 'az') {
+                filtered.sort((a, b) => a.title.localeCompare(b.title, 'vi'));
+            } else if (sortMode === 'za') {
+                filtered.sort((a, b) => b.title.localeCompare(a.title, 'vi'));
+            } else if (sortMode === 'video') {
+                filtered.sort((a, b) => {
+                    const av = (a.video || '').trim() ? 1 : 0;
+                    const bv = (b.video || '').trim() ? 1 : 0;
+                    if (bv !== av) return bv - av;
+                    return a.originalIndex - b.originalIndex;
+                });
+            }
+
+            return filtered;
         }
 
         function renderLessonsGrid() {
@@ -617,143 +1725,537 @@
             const emptyState = document.getElementById('emptyState');
             const filtered = getFilteredLessons();
 
-            document.getElementById('visibleCount').textContent = filtered.length;
+            const mediaTotal = lessonsList.filter(l => Boolean((l.image || '').trim() || (l.video || '').trim())).length;
+            document.getElementById('statSubjectCount').textContent = subjectsList.length;
+            document.getElementById('statLessonCount').textContent = lessonsList.length;
+            document.getElementById('heroTotalLessons').textContent = lessonsList.length;
+            document.getElementById('statMediaCount').textContent = mediaTotal;
+            document.getElementById('mediaOnlyCount').textContent = mediaTotal;
+            document.getElementById('visibleLessonsCount').textContent = filtered.length;
+            document.getElementById('totalLessonsCount').textContent = lessonsList.length;
 
             if (filtered.length === 0) {
                 grid.innerHTML = '';
-                grid.classList.add('hidden');
                 emptyState.classList.remove('hidden');
                 return;
             }
 
             emptyState.classList.add('hidden');
-            grid.classList.remove('hidden');
-
-            grid.innerHTML = filtered.map(lesson => {
-                const cfg = SUBJECT_CONFIG[lesson.subjectKey] || SUBJECT_CONFIG['OTHER'];
-                const hasImg = Boolean(lesson.displayImageUrl);
-
-                const mediaHtml = hasImg ? `
-                    <img src="${lesson.displayImageUrl}" alt="${escapeHtml(lesson.title)}" loading="lazy" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                    <div class="fallback-cover hidden w-full h-full bg-gradient-to-br ${cfg.gradient} p-5 flex-col items-center justify-center text-white text-center">
-                        <i data-lucide="${cfg.icon}" class="w-8 h-8 text-white mb-2"></i>
-                        <span class="text-[11px] font-bold uppercase tracking-wider">${cfg.shortName}</span>
-                    </div>
-                ` : `
-                    <div class="w-full h-full bg-gradient-to-br ${cfg.gradient} p-5 flex flex-col items-center justify-center text-white text-center">
-                        <i data-lucide="${cfg.icon}" class="w-8 h-8 text-white mb-2"></i>
-                        <span class="text-[11px] font-bold uppercase tracking-wider">${cfg.shortName}</span>
-                    </div>
-                `;
+            grid.innerHTML = filtered.map((lesson) => {
+                const theme = SUBJECT_THEME[lesson.code] || SUBJECT_THEME['MS'];
+                const subjectObj = subjectsList.find(s => s.code === lesson.code);
+                const subjectName = subjectObj ? subjectObj.name : lesson.code;
+                const media = getLessonMedia(lesson);
+                const candidatesEncoded = encodeURIComponent(JSON.stringify(media.candidates));
+                const encodedTitle = encodeURIComponent(lesson.title);
+                const desc = buildLessonDescription(lesson);
 
                 return `
-                    <article onclick="openLessonModal('${lesson.id}')" class="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col card-hover cursor-pointer">
-                        <div class="relative aspect-[16/10] bg-slate-100 overflow-hidden">
-                            ${mediaHtml}
-                            <div class="absolute top-3 left-3">
-                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold shadow-sm bg-white/95 text-slate-800 border">
-                                    <span class="w-2 h-2 rounded-full ${cfg.accentBg}"></span>
-                                    ${cfg.shortName}
+                <article class="card-lift bg-white rounded-3xl border border-slate-200/90 overflow-hidden flex flex-col justify-between shadow-xs group">
+                    <div>
+                        <div class="relative aspect-video bg-slate-900 overflow-hidden">
+                            <img
+                                src="${media.thumbnailUrl}"
+                                alt="${escapeHtml(lesson.title)}"
+                                loading="lazy"
+                                data-img-idx="0"
+                                onerror="handleImageFallback(this, '${candidatesEncoded}')"
+                                onclick="openLessonModal('${encodedTitle}')"
+                                class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition-transform duration-500"
+                            />
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent pointer-events-none"></div>
+
+                            <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 pointer-events-none">
+                                <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold border shadow-xs ${theme.badge}">
+                                    ${escapeHtml(lesson.code)}
                                 </span>
+                                ${media.videoUrl ? `
+                                    <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-rose-600 text-white shadow-xs inline-flex items-center gap-1">
+                                        <i data-lucide="play" class="w-3 h-3"></i>
+                                        <span>Video</span>
+                                    </span>
+                                ` : ''}
                             </div>
+
+                            <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-lg bg-slate-900/75 text-white text-[11px] font-semibold backdrop-blur-md pointer-events-none">
+                                #${String(lesson.originalIndex + 1).padStart(2, '0')}
+                            </span>
                         </div>
-                        <div class="p-4 sm:p-5 flex-1 flex flex-col">
-                            <div class="text-[11px] font-mono font-semibold text-slate-400 mb-1 truncate">${escapeHtml(lesson.fullRaw)}</div>
-                            <h3 class="font-display text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2 mb-2">${escapeHtml(lesson.title)}</h3>
-                            <p class="text-xs text-slate-500 leading-relaxed line-clamp-3 mb-4 flex-1">${escapeHtml(lesson.description)}</p>
-                            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-blue-600">
-                                <span>Xem chi tiết / Ảnh lớn</span>
-                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+
+                        <div class="p-4 space-y-2">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                                ${escapeHtml(subjectName)}
                             </div>
+                            <h3 onclick="openLessonModal('${encodedTitle}')" class="font-display text-sm sm:text-base font-extrabold text-slate-900 line-clamp-1 cursor-pointer hover:text-blue-600 transition" title="${escapeHtml(lesson.title)}">
+                                ${escapeHtml(lesson.title)}
+                            </h3>
+                            <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                                ${escapeHtml(desc)}
+                            </p>
                         </div>
-                    </article>
+                    </div>
+
+                    <div class="px-4 pb-4 pt-2 flex items-center justify-between gap-2">
+                        <button
+                            onclick="openLessonModal('${encodedTitle}')"
+                            class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-blue-600 text-slate-700 hover:text-white transition cursor-pointer"
+                        >
+                            <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                            <span>Xem chi tiết</span>
+                        </button>
+                        <a
+                            href="${media.driveViewUrl}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="Mở ảnh trên Google Drive"
+                            class="p-2 rounded-xl bg-slate-100 hover:bg-emerald-600 text-slate-600 hover:text-white transition"
+                        >
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </article>
                 `;
             }).join('');
         }
 
-        function escapeHtml(str) {
-            if (!str) return '';
-            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
-        }
-
-        function clearSearch() {
-            document.getElementById('searchInput').value = '';
-            searchQuery = '';
-            document.getElementById('clearSearchBtn').classList.add('hidden');
+        function renderAll() {
+            renderSubjectsSection();
+            renderFilterPills();
             renderLessonsGrid();
             lucide.createIcons();
         }
-        function resetAllFilters() {
-            selectedSubject = 'ALL';
-            searchQuery = '';
-            onlyWithMedia = false;
-            document.getElementById('subjectSelect').value = 'ALL';
-            document.getElementById('searchInput').value = '';
-            document.getElementById('clearSearchBtn').classList.add('hidden');
-            document.getElementById('onlyWithMediaCheckbox').checked = false;
-            updateUI();
-        }
 
-        function openLessonModal(id) {
-            const lesson = allLessons.find(l => l.id === id);
-            if (!lesson) return;
-
-            const cfg = SUBJECT_CONFIG[lesson.subjectKey] || SUBJECT_CONFIG['OTHER'];
-            document.getElementById('modalSubjectBadge').textContent = cfg.name;
-            document.getElementById('modalCodeBadge').textContent = lesson.fullRaw;
-            document.getElementById('modalTitle').textContent = lesson.title;
-            document.getElementById('modalDescription').textContent = lesson.description;
-
-            const modalImg = document.getElementById('modalImage');
-            const modalFallback = document.getElementById('modalFallbackIllustration');
-
-            if (lesson.displayImageUrl) {
-                modalImg.src = lesson.displayImageUrl;
-                modalImg.classList.remove('hidden');
-                modalFallback.classList.add('hidden');
-                modalFallback.classList.remove('flex');
-            } else {
-                modalImg.src = '';
-                modalImg.classList.add('hidden');
-                modalFallback.classList.remove('hidden');
-                modalFallback.classList.add('flex');
-            }
-
-            document.getElementById('lessonModal').classList.remove('hidden');
-            document.getElementById('lessonModal').classList.add('flex');
-            document.body.style.overflow = 'hidden';
+        // =========================================================================
+        // 9. TƯƠNG TÁC BỘ LỌC, TÌM KIẾM & SẮP XẾP
+        // =========================================================================
+        function setFilter(code) {
+            activeFilter = code;
+            renderFilterPills();
+            renderLessonsGrid();
             lucide.createIcons();
         }
 
-        function closeLessonModal() {
-            document.getElementById('lessonModal').classList.add('hidden');
-            document.getElementById('lessonModal').classList.remove('flex');
-            document.body.style.overflow = '';
+        function selectSubjectAndScroll(code) {
+            setFilter(code);
+            const target = document.getElementById('lessons-section');
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         }
 
-        function closeModalOnBackdrop(event) {
-            if (event.target.id === 'lessonModal') closeLessonModal();
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const searchInput = document.getElementById('searchInput');
+        function handleSearch(val) {
+            searchQuery = val.trim();
             const clearBtn = document.getElementById('clearSearchBtn');
+            if (clearBtn) {
+                clearBtn.classList.toggle('hidden', !searchQuery);
+            }
+            renderLessonsGrid();
+            lucide.createIcons();
+        }
 
-            searchInput.addEventListener('input', (e) => {
-                searchQuery = e.target.value;
-                if (searchQuery.trim().length > 0) clearBtn.classList.remove('hidden');
-                else clearBtn.classList.add('hidden');
-                renderLessonsGrid();
-                lucide.createIcons();
+        function clearSearch() {
+            const input = document.getElementById('searchInput');
+            if (input) input.value = '';
+            handleSearch('');
+        }
+
+        function toggleMediaOnly() {
+            mediaOnlyFilter = !mediaOnlyFilter;
+            const btn = document.getElementById('mediaOnlyBtn');
+            if (btn) {
+                btn.className = mediaOnlyFilter
+                    ? 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-blue-600 text-white border border-blue-600 shadow-xs inline-flex items-center justify-center gap-2'
+                    : 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-blue-50 text-blue-700 border border-blue-200/80 hover:bg-blue-100 inline-flex items-center justify-center gap-2';
+            }
+            renderLessonsGrid();
+            lucide.createIcons();
+        }
+
+        function handleSort(mode) {
+            sortMode = mode;
+            renderLessonsGrid();
+            lucide.createIcons();
+        }
+
+        function resetAllFilters() {
+            activeFilter = 'ALL';
+            mediaOnlyFilter = false;
+            sortMode = 'default';
+            const sortEl = document.getElementById('sortSelect');
+            if (sortEl) sortEl.value = 'default';
+            const btn = document.getElementById('mediaOnlyBtn');
+            if (btn) {
+                btn.className = 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-blue-50 text-blue-700 border border-blue-200/80 hover:bg-blue-100 inline-flex items-center justify-center gap-2';
+            }
+            clearSearch();
+            renderFilterPills();
+            renderLessonsGrid();
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // 10. MODAL CHI TIẾT MÔN HỌC & CHI TIẾT CHUYÊN ĐỀ
+        // =========================================================================
+        function openSubjectDetailModal(code) {
+            const subjectObj = subjectsList.find(s => s.code === code);
+            if (!subjectObj) return;
+
+            const theme = SUBJECT_THEME[subjectObj.code] || SUBJECT_THEME['MS'];
+            const mediaGallery = getSubjectMediaGallery(subjectObj);
+            const activeMedia = mediaGallery.activeItem;
+            const candidatesEncoded = encodeURIComponent(JSON.stringify(activeMedia.candidates));
+            const subjectLessons = lessonsList.filter(l => l.code === subjectObj.code);
+
+            currentModalLesson = {
+                code: subjectObj.code,
+                title: `CHƯƠNG TRÌNH MÔN ${subjectObj.name}`,
+                image: activeMedia.viewUrl,
+                video: ''
+            };
+
+            switchModalMedia('photo');
+
+            const modalImg = document.getElementById('modalImage');
+            modalImg.setAttribute('data-img-idx', '0');
+            modalImg.src = activeMedia.thumbnailUrl;
+            modalImg.onerror = function() {
+                handleImageFallback(this, candidatesEncoded);
+                document.getElementById('modalDriveNotice').classList.remove('hidden');
+            };
+
+            const driveNotice = document.getElementById('modalDriveNotice');
+            driveNotice.classList.toggle('hidden', !activeMedia.isSvgFallback);
+
+            const subjBadge = document.getElementById('modalSubjectBadge');
+            subjBadge.textContent = `${subjectObj.code} • ${subjectObj.name}`;
+            subjBadge.className = `px-3 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider shadow-sm border ${theme.badge}`;
+
+            document.getElementById('modalIndexBadge').textContent = `${subjectLessons.length} chuyên đề`;
+            document.getElementById('modalSubjectName').textContent = `GIỚI THIỆU MÔN HỌC • ĐỘ TUỔI ${subjectObj.ageGroup || 'STEM'}`;
+            document.getElementById('modalToolsLabel').textContent = subjectObj.tools;
+            document.getElementById('modalLessonTitle').textContent = `${subjectObj.code} - ${subjectObj.name}`;
+            document.getElementById('modalLessonDesc').textContent = `Khóa học ${subjectObj.name} (${subjectObj.code}) trang bị cho học viên nền tảng tư duy công nghệ thông qua ${subjectLessons.length} chuyên đề thực hành trực quan sử dụng ${subjectObj.tools}.`;
+
+            const bullets = formatBulletLines(subjectObj.rawContent);
+            document.getElementById('modalCurriculumList').innerHTML = bullets.map(b => `
+                <li class="p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-100 flex items-start gap-2">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                    <span>${escapeHtml(b)}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('modalMediaSwitch').classList.add('hidden');
+            document.getElementById('modalYoutubeExternalBtn').classList.add('hidden');
+
+            const driveBtn = document.getElementById('modalDriveExternalBtn');
+            driveBtn.href = activeMedia.viewUrl;
+            driveBtn.querySelector('span').textContent = activeMedia.isSvgFallback
+                ? 'Mở bảng học liệu Google Sheet'
+                : 'Mở ảnh đại diện trên Drive';
+
+            document.getElementById('copyBtnText').textContent = 'Sao chép giới thiệu môn';
+
+            const modal = document.getElementById('lessonModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function openLessonModal(encodedTitle) {
+            const title = decodeURIComponent(encodedTitle);
+            const idx = lessonsList.findIndex(l => l.title === title);
+            if (idx === -1) return;
+
+            const lesson = lessonsList[idx];
+            currentModalLesson = lesson;
+            const theme = SUBJECT_THEME[lesson.code] || SUBJECT_THEME['MS'];
+            const subjectObj = subjectsList.find(s => s.code === lesson.code) || DEFAULT_SUBJECTS[0];
+            const media = getLessonMedia(lesson);
+            const candidatesEncoded = encodeURIComponent(JSON.stringify(media.candidates));
+
+            // Reset Media View to Photo
+            switchModalMedia('photo');
+
+            const modalImg = document.getElementById('modalImage');
+            modalImg.setAttribute('data-img-idx', '0');
+            modalImg.src = media.thumbnailUrl;
+            modalImg.onerror = function() {
+                handleImageFallback(this, candidatesEncoded);
+                document.getElementById('modalDriveNotice').classList.remove('hidden');
+            };
+
+            const driveNotice = document.getElementById('modalDriveNotice');
+            driveNotice.classList.toggle('hidden', media.hasDrivePhoto);
+
+            // Badges
+            const subjBadge = document.getElementById('modalSubjectBadge');
+            subjBadge.textContent = `${lesson.code} • ${subjectObj.name}`;
+            subjBadge.className = `px-3 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider shadow-sm border ${theme.badge}`;
+
+            document.getElementById('modalIndexBadge').textContent = `${lesson.code}-${String(idx + 1).padStart(2, '0')}`;
+            document.getElementById('modalSubjectName').textContent = `MÔN ${subjectObj.name} (${lesson.code})`;
+            document.getElementById('modalToolsLabel').textContent = subjectObj.tools;
+            document.getElementById('modalLessonTitle').textContent = lesson.title;
+            document.getElementById('modalLessonDesc').textContent = buildLessonDescription(lesson);
+
+            // Curriculum Bullets
+            const bullets = formatBulletLines(subjectObj.rawContent);
+            document.getElementById('modalCurriculumList').innerHTML = bullets.map(b => `
+                <li class="p-2.5 rounded-xl bg-emerald-50/60 border border-emerald-100 flex items-start gap-2">
+                    <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                    <span>${escapeHtml(b)}</span>
+                </li>
+            `).join('');
+
+            // Video & External Drive Controls
+            const mediaSwitch = document.getElementById('modalMediaSwitch');
+            const ytExtBtn = document.getElementById('modalYoutubeExternalBtn');
+            if (media.videoUrl) {
+                ytExtBtn.href = media.videoUrl;
+                ytExtBtn.classList.remove('hidden');
+                ytExtBtn.classList.add('inline-flex');
+                if (media.youtubeId) {
+                    mediaSwitch.classList.remove('hidden');
+                    mediaSwitch.classList.add('flex');
+                } else {
+                    mediaSwitch.classList.add('hidden');
+                }
+            } else {
+                mediaSwitch.classList.add('hidden');
+                ytExtBtn.classList.add('hidden');
+            }
+
+            const driveBtn = document.getElementById('modalDriveExternalBtn');
+            driveBtn.href = media.driveViewUrl;
+            driveBtn.querySelector('span').textContent = media.hasDrivePhoto
+                ? 'Mở ảnh gốc trên Drive'
+                : 'Mở bảng học liệu Google Sheet';
+
+            document.getElementById('copyBtnText').textContent = 'Sao chép giới thiệu bài';
+
+            const modal = document.getElementById('lessonModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function switchModalMedia(mode) {
+            const imgEl = document.getElementById('modalImage');
+            const videoWrap = document.getElementById('modalVideoWrapper');
+            const ytFrame = document.getElementById('modalYoutubeFrame');
+            const btnPhoto = document.getElementById('btnShowPhoto');
+            const btnVideo = document.getElementById('btnShowVideo');
+
+            if (mode === 'video' && currentModalLesson) {
+                const media = getLessonMedia(currentModalLesson);
+                if (media.youtubeId) {
+                    ytFrame.src = `https://www.youtube.com/embed/${media.youtubeId}?autoplay=1`;
+                    imgEl.classList.add('hidden');
+                    videoWrap.classList.remove('hidden');
+                    btnPhoto.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-200 hover:text-white transition cursor-pointer';
+                    btnVideo.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-600 text-white transition cursor-pointer flex items-center gap-1';
+                }
+            } else {
+                ytFrame.src = '';
+                videoWrap.classList.add('hidden');
+                imgEl.classList.remove('hidden');
+                btnPhoto.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-600 text-white transition cursor-pointer';
+                btnVideo.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-200 hover:text-white transition cursor-pointer flex items-center gap-1';
+            }
+        }
+
+        function closeLessonModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById('modalYoutubeFrame').src = '';
+            const modal = document.getElementById('lessonModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Quản lý Link Ảnh Đại Diện Môn Học (Lưu localStorage & cập nhật tức thì)
+        function openSubjectCoversModal() {
+            const container = document.getElementById('subjectCoverInputsList');
+            container.innerHTML = subjectsList.map((subj) => {
+                const theme = SUBJECT_THEME[subj.code] || SUBJECT_THEME['MS'];
+                const currentCustom = customSubjectCovers[subj.code] || '';
+                const sheetImg = subj.image || '';
+                return `
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-lg text-xs font-extrabold border ${theme.badge}">${escapeHtml(subj.code)}</span>
+                            <span class="font-display text-sm font-bold text-slate-900">${escapeHtml(subj.name)}</span>
+                        </div>
+                        ${sheetImg ? `<span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">Đã có link trên GSheet</span>` : `<span class="text-[11px] text-slate-400">Dùng ảnh mẫu / tùy chỉnh</span>`}
+                    </div>
+                    <input
+                        type="text"
+                        data-subject-cover-code="${escapeHtml(subj.code)}"
+                        value="${escapeHtml(currentCustom || sheetImg)}"
+                        placeholder="Dán link Google Drive (https://drive.google.com/file/d/...) hoặc URL ảnh trực tiếp"
+                        class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500"
+                    />
+                </div>
+                `;
+            }).join('');
+
+            const modal = document.getElementById('subjectCoversModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeSubjectCoversModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            const modal = document.getElementById('subjectCoversModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveCustomSubjectCovers() {
+            const inputs = document.querySelectorAll('[data-subject-cover-code]');
+            const updated = {};
+            inputs.forEach((inp) => {
+                const code = inp.getAttribute('data-subject-cover-code');
+                const val = inp.value.trim();
+                const subjObj = subjectsList.find(s => s.code === code);
+                if (val && (!subjObj || val !== subjObj.image)) {
+                    updated[code] = val;
+                }
             });
+            customSubjectCovers = updated;
+            try {
+                localStorage.setItem(SUBJECT_COVERS_STORAGE_KEY, JSON.stringify(customSubjectCovers));
+            } catch (e) {}
 
-            document.getElementById('onlyWithMediaCheckbox').addEventListener('change', (e) => {
-                onlyWithMedia = e.target.checked;
-                renderLessonsGrid();
-                lucide.createIcons();
-            });
+            selectedSubjectGalleryIndex = {};
+            closeSubjectCoversModal();
+            renderSubjectsSection();
+            lucide.createIcons();
+            showToast('Đã cập nhật hình ảnh đại diện cho các môn học!');
+        }
 
-            syncFromGoogleSheetAPI(false);
+        function clearCustomSubjectCovers() {
+            customSubjectCovers = {};
+            selectedSubjectGalleryIndex = {};
+            try {
+                localStorage.removeItem(SUBJECT_COVERS_STORAGE_KEY);
+            } catch (e) {}
+            closeSubjectCoversModal();
+            renderSubjectsSection();
+            lucide.createIcons();
+            showToast('Đã khôi phục ảnh đại diện mặc định từ Google Sheet.');
+        }
+
+        function copyLessonInfo() {
+            if (!currentModalLesson) return;
+            const subjectObj = subjectsList.find(s => s.code === currentModalLesson.code) || DEFAULT_SUBJECTS[0];
+            const media = getLessonMedia(currentModalLesson);
+            const text = [
+                `Chuyên đề: ${currentModalLesson.title}`,
+                `Môn học: ${subjectObj.name} (${currentModalLesson.code})`,
+                `Công cụ: ${subjectObj.tools}`,
+                `Nội dung: ${buildLessonDescription(currentModalLesson)}`,
+                `Link hình ảnh: ${media.driveViewUrl}`
+            ].join('\n');
+
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                document.getElementById('copyBtnText').textContent = 'Đã sao chép!';
+                showToast('Đã sao chép thông tin giới thiệu bài học.');
+            } catch (e) {
+                showToast('Không thể sao chép tự động.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // =========================================================================
+        // 11. CẤU HÌNH NGUỒN GOOGLE SHEET TÙY CHỈNH
+        // =========================================================================
+        function openConfigModal() {
+            document.getElementById('customSheetInput').value = `https://docs.google.com/spreadsheets/d/${currentSheetId}/edit`;
+            document.getElementById('customSubjectsSheetInput').value = currentSubjectsSheet;
+            document.getElementById('customLessonsSheetInput').value = currentLessonsSheet;
+
+            const modal = document.getElementById('configModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeConfigModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            const modal = document.getElementById('configModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function applyCustomSheetConfig() {
+            const rawInput = document.getElementById('customSheetInput').value.trim();
+            const rawSubjSheet = document.getElementById('customSubjectsSheetInput').value.trim();
+            const rawLessSheet = document.getElementById('customLessonsSheetInput').value.trim();
+
+            if (rawInput) {
+                const decoded = decodeURIComponent(rawInput);
+                const idMatch = decoded.match(/\/d\/([a-zA-Z0-9-_]+)/) || decoded.match(/^([a-zA-Z0-9-_]{25,})$/);
+                if (idMatch && idMatch[1]) {
+                    currentSheetId = idMatch[1];
+                }
+            }
+
+            currentSubjectsSheet = rawSubjSheet || DEFAULT_SUBJECTS_SHEET;
+            currentLessonsSheet = rawLessSheet || DEFAULT_LESSONS_SHEET;
+
+            document.getElementById('openSheetLink').href = `https://docs.google.com/spreadsheets/d/${currentSheetId}/edit`;
+            closeConfigModal();
+            syncFromGoogleSheet(true);
+        }
+
+        function resetDefaultSheetConfig() {
+            currentSheetId = DEFAULT_SHEET_ID;
+            currentSubjectsSheet = DEFAULT_SUBJECTS_SHEET;
+            currentLessonsSheet = DEFAULT_LESSONS_SHEET;
+            document.getElementById('customSheetInput').value = `https://docs.google.com/spreadsheets/d/${DEFAULT_SHEET_ID}/edit`;
+            document.getElementById('customSubjectsSheetInput').value = DEFAULT_SUBJECTS_SHEET;
+            document.getElementById('customLessonsSheetInput').value = DEFAULT_LESSONS_SHEET;
+            document.getElementById('openSheetLink').href = `https://docs.google.com/spreadsheets/d/${DEFAULT_SHEET_ID}/edit`;
+            showToast('Đã khôi phục cấu hình Google Sheet mặc định.');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3200);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLessonModal();
+                closeConfigModal();
+                closeSubjectCoversModal();
+            }
+        });
+
+        // =========================================================================
+        // 12. KHỞI TẠO TRANG WEB
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadCustomSubjectCovers();
+            subjectsList = DEFAULT_SUBJECTS.map(s => ({ ...s }));
+            lessonsList = RAW_LESSONS_DATA.map(l => ({ ...l }));
+            renderAll();
+            syncFromGoogleSheet(false);
         });
     </script>
 </body>
